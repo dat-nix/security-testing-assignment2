@@ -48,7 +48,8 @@ def _write_csv(observations: dict[tuple[str, str], dict], destination: Path) -> 
     fields = [
         'profile', 'attack', 'case_count', 'impact_count', 'blocked_count',
         'legitimate_cases_accepted', 'expected', 'actual', 'passed',
-        'control_id', 'mitigation', 'csp_header_present', 'errors',
+        'control_id', 'mitigation', 'csp_header_present', 'audit_event',
+        'audit_events_persisted', 'errors',
     ]
     with destination.open('w', encoding='utf-8', newline='') as output:
         writer = csv.DictWriter(output, fieldnames=fields, lineterminator='\n')
@@ -73,6 +74,8 @@ def _write_csv(observations: dict[tuple[str, str], dict], destination: Path) -> 
                     'control_id': row.get('control_id') or '',
                     'mitigation': row.get('mitigation') or '',
                     'csp_header_present': evidence.get('csp_header_present', ''),
+                    'audit_event': evidence.get('audit_event', ''),
+                    'audit_events_persisted': evidence.get('audit_events_persisted', ''),
                     'errors': ';'.join(row.get('errors') or []),
                 })
 
@@ -98,7 +101,8 @@ def _dot_source(observations: dict[tuple[str, str], dict]) -> str:
             tooltip = html.escape(
                 f"expected={row.get('expected')}; observed={row.get('actual')}; "
                 f"legitimate={legitimate}/{total}; errors={row.get('errors') or []}; "
-                f"control={row.get('control_id') or 'disabled lab control'}",
+                f"control={row.get('control_id') or 'disabled lab control'}; "
+                f"audit={row.get('evidence', {}).get('audit_events_persisted', 0)}",
                 quote=True,
             )
             cells.append(

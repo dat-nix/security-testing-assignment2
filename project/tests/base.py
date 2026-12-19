@@ -19,6 +19,7 @@ class BaseTestCase(unittest.TestCase):
                 "DEBUG": False,
                 "SQLALCHEMY_DATABASE_URI": "sqlite:///{}".format(db_path),
                 "DOCUMENT_STORAGE_PATH": self._storage_path,
+                "AUDIT_LOG_PATH": os.path.join(self._storage_path, 'audit.jsonl'),
             },
         )
         self.app_context = self.test_app.app_context()

@@ -23,12 +23,18 @@ def run(target):
             }
     legitimate = target._check_legitimate()
     protected = target.app.config['SECURITY_CONTROLS']['idor']
+    audit_event = 'document.lookup_denied'
+    audited = target.audit_event_count(audit_event)
+    if protected and audited != blocked:
+        errors.append(f'audit_jsonl_{audit_event}_{audited}_of_{blocked}')
     return target._result(
         'idor', 'blocked' if protected else 'demonstrable',
         impacts, blocked, legitimate, errors,
         {
             'foreign_document_previews': impacts,
             'denied_previews': blocked,
+            'audit_event': audit_event,
+            'audit_events_persisted': audited,
             'sample': sample,
         },
     )

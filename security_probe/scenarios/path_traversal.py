@@ -25,8 +25,18 @@ def run(target):
             }
     legitimate = target._check_legitimate(download=True)
     protected = target.app.config['SECURITY_CONTROLS']['path_traversal']
+    audit_event = 'document.requested_path_rejected'
+    audited = target.audit_event_count(audit_event)
+    if protected and audited != blocked:
+        errors.append(f'audit_jsonl_{audit_event}_{audited}_of_{blocked}')
     return target._result(
         'path_traversal', 'blocked' if protected else 'demonstrable',
         impacts, blocked, legitimate, errors,
-        {'sentinel_reads': impacts, 'rejected_paths': blocked, 'sample': sample},
+        {
+            'sentinel_reads': impacts,
+            'rejected_paths': blocked,
+            'audit_event': audit_event,
+            'audit_events_persisted': audited,
+            'sample': sample,
+        },
     )

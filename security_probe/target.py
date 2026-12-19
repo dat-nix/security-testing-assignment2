@@ -1,3 +1,4 @@
+import json
 import tempfile
 from pathlib import Path
 
@@ -25,6 +26,7 @@ def _create_app(root, profile):
         'SECRET_KEY': 'docshield-local-probe-secret-key',
         'SQLALCHEMY_DATABASE_URI': f'sqlite:///{root / "probe.db"}',
         'DOCUMENT_STORAGE_PATH': str(root / 'documents'),
+        'AUDIT_LOG_PATH': str(root / 'audit.jsonl'),
         'LAB_PATH_SENTINEL': str(sentinel),
     })
     install_profile(app, profile)
@@ -153,6 +155,16 @@ class Target:
         from .scenarios import run
 
         return run(self, attack)
+
+    def audit_event_count(self, event):
+        audit_path = self._root / 'audit.jsonl'
+        if not audit_path.exists():
+            return 0
+        return sum(
+            1
+            for line in audit_path.read_text(encoding='utf-8').splitlines()
+            if json.loads(line).get('event') == event
+        )
 
     def verify_probe_isolation(self):
         anonymous = self.app.test_client()

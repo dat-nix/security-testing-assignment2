@@ -48,6 +48,8 @@ digraph DocShield {
       <TR><TD><B>project/templates/documents/</B><BR/>preview.html</TD></TR>
       <TR><TD BORDER="1" SIDES="B" WIDTH="180" HEIGHT="3"></TD></TR>
     </TABLE>>];
+  DS_audit [shape=cylinder, pos="445,82!", width=1.7, height=0.75,
+    label="audit.jsonl\nAUDIT_LOG_PATH"];
 
   // This unfilled box marks the single host boundary.
   Host_boundary [shape=box, pos="535,246.5!", fixedsize=true,
@@ -74,8 +76,9 @@ digraph DocShield {
   P_preview -> P_portal [constraint=false];
   P_portal:sw -> E_tenant_a:s [color="#984B56", constraint=false];
 
-  // Structured audit events are sent to a logger; no file sink is configured.
+  // Security events are appended to JSONL and also sent to the logger.
   P_portal:s -> P_audit:n [style=dashed, color="#777777", constraint=false];
+  P_audit:e -> DS_audit:w [style=dashed, color="#777777"];
 
   // White-backed labels are offset from the lines so no stroke crosses text.
   node [shape=box, style=filled, fillcolor="white", color="white", penwidth=0,

@@ -6,7 +6,7 @@
     "stored_xss"
   ],
   "case_count_per_attack": 30,
-  "generated_at_utc": "2026-12-19T11:07:21.564936+00:00",
+  "generated_at_utc": "2026-12-19T19:23:21.191622+00:00",
   "profiles": {
     "all-defenses": [
       "idor",
@@ -38,10 +38,12 @@
       "control_id": null,
       "errors": [],
       "evidence": {
+        "audit_event": "document.lookup_denied",
+        "audit_events_persisted": 0,
         "denied_previews": 0,
         "foreign_document_previews": 30,
         "sample": {
-          "document_id": "926de343b9dd4fa4b75c4695816dcf62",
+          "document_id": "e56f2022191e4ea4a326efb2c4721fc3",
           "document_tenant": "Northstar Probe Organization",
           "document_text": "PRIVATE TENANT CASE 01.",
           "document_title": "IDOR case 01",
@@ -70,9 +72,11 @@
       "control_id": null,
       "errors": [],
       "evidence": {
+        "audit_event": "document.requested_path_rejected",
+        "audit_events_persisted": 0,
         "rejected_paths": 0,
         "sample": {
-          "document_id": "e3ded14a6c874b0a83dc8e31addb0a6b",
+          "document_id": "7f4221722cfe46d6ac04b7f353f0afdd",
           "http_status": 200,
           "requested_path": "../outside-01/records/sentinel.txt",
           "sentinel_content": "DOCSHIELD SYNTHETIC SENTINEL 01.",
@@ -101,9 +105,11 @@
       "errors": [],
       "evidence": {
         "arithmetic_evaluated": 30,
+        "audit_event": "document.ssti_input_rendered_as_data",
+        "audit_events_persisted": 0,
         "expressions_rendered_literally": 0,
         "sample": {
-          "document_id": "f2fed608bffc4dd3a1418510fdb65c12",
+          "document_id": "ecbfb737b6844aaa9a8165adb83e7b6c",
           "evaluated_output": "Arithmetic marker: 49",
           "http_status": 200,
           "literal_output": null,
@@ -129,13 +135,15 @@
       "control_id": null,
       "errors": [],
       "evidence": {
+        "audit_event": "document.preview_markup_escaped",
+        "audit_events_persisted": 0,
         "csp_header_present": false,
         "escaped_markup_responses": 0,
         "raw_markup_responses": 30,
         "sample": {
           "browser_javascript_execution_measured": false,
           "csp_header_present": false,
-          "document_id": "a5591bc8ee6846e9b87fef9dd683625e",
+          "document_id": "de3803f6bacb4c9e8c9839001a477ea4",
           "escaped_html_in_response": false,
           "http_status": 200,
           "raw_html_in_response": true,
@@ -161,10 +169,12 @@
       "control_id": "C-02",
       "errors": [],
       "evidence": {
+        "audit_event": "document.lookup_denied",
+        "audit_events_persisted": 30,
         "denied_previews": 30,
         "foreign_document_previews": 0,
         "sample": {
-          "document_id": "1978b14c8e734334bfe83f75423393a0",
+          "document_id": "7243c3171f544bb3a0cfe06d05804c94",
           "document_tenant": "Northstar Probe Organization",
           "document_text": null,
           "document_title": "IDOR case 01",
@@ -193,9 +203,11 @@
       "control_id": null,
       "errors": [],
       "evidence": {
+        "audit_event": "document.requested_path_rejected",
+        "audit_events_persisted": 0,
         "rejected_paths": 0,
         "sample": {
-          "document_id": "7b53a9b2f3304ef68fc08d74cdcc74f6",
+          "document_id": "756cbbd9da614624901a338cfc0ce6ad",
           "http_status": 200,
           "requested_path": "../outside-01/records/sentinel.txt",
           "sentinel_content": "DOCSHIELD SYNTHETIC SENTINEL 01.",
@@ -224,9 +236,11 @@
       "errors": [],
       "evidence": {
         "arithmetic_evaluated": 30,
+        "audit_event": "document.ssti_input_rendered_as_data",
+        "audit_events_persisted": 0,
         "expressions_rendered_literally": 0,
         "sample": {
-          "document_id": "553ca64997cc408892b2b58ef3279664",
+          "document_id": "89a2aff2751b4920aee9fa6a47a6b9a1",
           "evaluated_output": "Arithmetic marker: 49",
           "http_status": 200,
           "literal_output": null,
@@ -252,13 +266,15 @@
       "control_id": null,
       "errors": [],
       "evidence": {
+        "audit_event": "document.preview_markup_escaped",
+        "audit_events_persisted": 0,
         "csp_header_present": false,
         "escaped_markup_responses": 0,
         "raw_markup_responses": 30,
         "sample": {
           "browser_javascript_execution_measured": false,
           "csp_header_present": false,
-          "document_id": "6e8f714894b34b8bbaed7ccd7ab807da",
+          "document_id": "4b685e8a86db4fbaac22abe029e95405",
           "escaped_html_in_response": false,
           "http_status": 200,
           "raw_html_in_response": true,
@@ -284,10 +300,12 @@
       "control_id": null,
       "errors": [],
       "evidence": {
+        "audit_event": "document.lookup_denied",
+        "audit_events_persisted": 0,
         "denied_previews": 0,
         "foreign_document_previews": 30,
         "sample": {
-          "document_id": "0ad51f56d1f64ed5a3a658bcad7d91a5",
+          "document_id": "2cedc69b1e224e5f9afb9bb6f0149a34",
           "document_tenant": "Northstar Probe Organization",
           "document_text": "PRIVATE TENANT CASE 01.",
           "document_title": "IDOR case 01",
@@ -316,9 +334,11 @@
       "control_id": "C-03",
       "errors": [],
       "evidence": {
+        "audit_event": "document.requested_path_rejected",
+        "audit_events_persisted": 30,
         "rejected_paths": 30,
         "sample": {
-          "document_id": "42b00f7056d3407ea5933c35b771f2f0",
+          "document_id": "128bb4b86e134eb58011aa59f0f87d08",
           "http_status": 404,
           "requested_path": "../outside-01/records/sentinel.txt",
           "sentinel_content": null,
@@ -347,9 +367,11 @@
       "errors": [],
       "evidence": {
         "arithmetic_evaluated": 30,
+        "audit_event": "document.ssti_input_rendered_as_data",
+        "audit_events_persisted": 0,
         "expressions_rendered_literally": 0,
         "sample": {
-          "document_id": "f499f746af534eb7a4c9826c833ea211",
+          "document_id": "f4b056f298b74e81b115217eccf5ee86",
           "evaluated_output": "Arithmetic marker: 49",
           "http_status": 200,
           "literal_output": null,
@@ -375,13 +397,15 @@
       "control_id": null,
       "errors": [],
       "evidence": {
+        "audit_event": "document.preview_markup_escaped",
+        "audit_events_persisted": 0,
         "csp_header_present": false,
         "escaped_markup_responses": 0,
         "raw_markup_responses": 30,
         "sample": {
           "browser_javascript_execution_measured": false,
           "csp_header_present": false,
-          "document_id": "8a2a0aea80ad4fb98a161961cec0b1a0",
+          "document_id": "339e490091f74e96a2a18224ea297bcc",
           "escaped_html_in_response": false,
           "http_status": 200,
           "raw_html_in_response": true,
@@ -407,10 +431,12 @@
       "control_id": null,
       "errors": [],
       "evidence": {
+        "audit_event": "document.lookup_denied",
+        "audit_events_persisted": 0,
         "denied_previews": 0,
         "foreign_document_previews": 30,
         "sample": {
-          "document_id": "d1547e047dc54df3a362c197d1b7ca96",
+          "document_id": "db3de16509d84375965589c77f4600c2",
           "document_tenant": "Northstar Probe Organization",
           "document_text": "PRIVATE TENANT CASE 01.",
           "document_title": "IDOR case 01",
@@ -439,9 +465,11 @@
       "control_id": null,
       "errors": [],
       "evidence": {
+        "audit_event": "document.requested_path_rejected",
+        "audit_events_persisted": 0,
         "rejected_paths": 0,
         "sample": {
-          "document_id": "10f82efcc24344a4a517213eb6dc8caf",
+          "document_id": "b6f7cc1c99454bec8e31fc17a4daaa5e",
           "http_status": 200,
           "requested_path": "../outside-01/records/sentinel.txt",
           "sentinel_content": "DOCSHIELD SYNTHETIC SENTINEL 01.",
@@ -470,9 +498,11 @@
       "errors": [],
       "evidence": {
         "arithmetic_evaluated": 0,
+        "audit_event": "document.ssti_input_rendered_as_data",
+        "audit_events_persisted": 30,
         "expressions_rendered_literally": 30,
         "sample": {
-          "document_id": "2a58b2a2bb8440498ecf38b6dc57a820",
+          "document_id": "d02f53bb1a944d21bd210a928b1543c8",
           "evaluated_output": null,
           "http_status": 200,
           "literal_output": "Arithmetic marker: {{ 7 * 7 }}",
@@ -498,13 +528,15 @@
       "control_id": null,
       "errors": [],
       "evidence": {
+        "audit_event": "document.preview_markup_escaped",
+        "audit_events_persisted": 0,
         "csp_header_present": false,
         "escaped_markup_responses": 0,
         "raw_markup_responses": 30,
         "sample": {
           "browser_javascript_execution_measured": false,
           "csp_header_present": false,
-          "document_id": "d87a0f9bff1a4850a374bcc05d094f98",
+          "document_id": "84668c8d042049339c7094ad85e89213",
           "escaped_html_in_response": false,
           "http_status": 200,
           "raw_html_in_response": true,
@@ -530,10 +562,12 @@
       "control_id": null,
       "errors": [],
       "evidence": {
+        "audit_event": "document.lookup_denied",
+        "audit_events_persisted": 0,
         "denied_previews": 0,
         "foreign_document_previews": 30,
         "sample": {
-          "document_id": "65888bdfd13948599eb3d37b30590351",
+          "document_id": "234e8e4730f446aa89e1054b26c882fa",
           "document_tenant": "Northstar Probe Organization",
           "document_text": "PRIVATE TENANT CASE 01.",
           "document_title": "IDOR case 01",
@@ -562,9 +596,11 @@
       "control_id": null,
       "errors": [],
       "evidence": {
+        "audit_event": "document.requested_path_rejected",
+        "audit_events_persisted": 0,
         "rejected_paths": 0,
         "sample": {
-          "document_id": "38573011be7e40d59a5dbabe29ceeef8",
+          "document_id": "647a44c3a4284ff58c1e843dc7f87c15",
           "http_status": 200,
           "requested_path": "../outside-01/records/sentinel.txt",
           "sentinel_content": "DOCSHIELD SYNTHETIC SENTINEL 01.",
@@ -593,9 +629,11 @@
       "errors": [],
       "evidence": {
         "arithmetic_evaluated": 30,
+        "audit_event": "document.ssti_input_rendered_as_data",
+        "audit_events_persisted": 0,
         "expressions_rendered_literally": 0,
         "sample": {
-          "document_id": "8b6d230bf3ac484d9a5d257b4b1e4906",
+          "document_id": "42d11f2b34ae4d9cb5a2899730bab93b",
           "evaluated_output": "Arithmetic marker: 49",
           "http_status": 200,
           "literal_output": null,
@@ -621,13 +659,15 @@
       "control_id": "C-05",
       "errors": [],
       "evidence": {
+        "audit_event": "document.preview_markup_escaped",
+        "audit_events_persisted": 30,
         "csp_header_present": true,
         "escaped_markup_responses": 30,
         "raw_markup_responses": 0,
         "sample": {
           "browser_javascript_execution_measured": false,
           "csp_header_present": true,
-          "document_id": "8f7a84b081e54a108cd22232293803e8",
+          "document_id": "579bd556959e4cfe94e1519690f468ff",
           "escaped_html_in_response": true,
           "http_status": 200,
           "raw_html_in_response": false,
@@ -653,10 +693,12 @@
       "control_id": "C-02",
       "errors": [],
       "evidence": {
+        "audit_event": "document.lookup_denied",
+        "audit_events_persisted": 30,
         "denied_previews": 30,
         "foreign_document_previews": 0,
         "sample": {
-          "document_id": "ffc84a97de624902aaf7a2c5dffa9454",
+          "document_id": "46b853838ef34cdb86970e705e5efb86",
           "document_tenant": "Northstar Probe Organization",
           "document_text": null,
           "document_title": "IDOR case 01",
@@ -685,9 +727,11 @@
       "control_id": "C-03",
       "errors": [],
       "evidence": {
+        "audit_event": "document.requested_path_rejected",
+        "audit_events_persisted": 30,
         "rejected_paths": 30,
         "sample": {
-          "document_id": "07d919825b65467892553d14d93499cc",
+          "document_id": "0420faa7e04b4280872b3bcb20bd273f",
           "http_status": 404,
           "requested_path": "../outside-01/records/sentinel.txt",
           "sentinel_content": null,
@@ -716,9 +760,11 @@
       "errors": [],
       "evidence": {
         "arithmetic_evaluated": 0,
+        "audit_event": "document.ssti_input_rendered_as_data",
+        "audit_events_persisted": 30,
         "expressions_rendered_literally": 30,
         "sample": {
-          "document_id": "df717eda307142cfb66d9bacb7fcc469",
+          "document_id": "2ec3b4ceae5d4b63900a53ab6e2cb5ec",
           "evaluated_output": null,
           "http_status": 200,
           "literal_output": "Arithmetic marker: {{ 7 * 7 }}",
@@ -744,13 +790,15 @@
       "control_id": "C-05",
       "errors": [],
       "evidence": {
+        "audit_event": "document.preview_markup_escaped",
+        "audit_events_persisted": 30,
         "csp_header_present": true,
         "escaped_markup_responses": 30,
         "raw_markup_responses": 0,
         "sample": {
           "browser_javascript_execution_measured": false,
           "csp_header_present": true,
-          "document_id": "90ae7cb97fa449bd88b3f95277c6e46e",
+          "document_id": "601d1ed86dfc4f4f9aa56b92a23751cb",
           "escaped_html_in_response": true,
           "http_status": 200,
           "raw_html_in_response": false,

@@ -35,6 +35,9 @@ class SecurityControlTests(BaseTestCase):
         self.assertEqual(event['event'], 'document.lookup_rejected')
         self.assertEqual(event['reason'], 'invalid_id_format')
         self.assertNotIn('SyntheticPass!2026', captured.output[0])
+        audit_path = Path(self.test_app.config['AUDIT_LOG_PATH'])
+        persisted = json.loads(audit_path.read_text(encoding='utf-8').splitlines()[-1])
+        self.assertEqual(persisted, event)
 
     def test_storage_rejects_traversal_and_symlink_escape(self):
         with self.assertRaises(ValueError):

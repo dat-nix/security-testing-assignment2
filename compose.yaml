@@ -8,6 +8,7 @@ services:
       APP_SETTINGS: config.ContainerLabConfig
       DATABASE_URL: sqlite:////data/app.db
       DOCUMENT_STORAGE_PATH: /data/documents
+      AUDIT_LOG_PATH: /data/audit.jsonl
     read_only: true
     tmpfs:
       - /data:rw,noexec,nosuid,size=64m,mode=0700,uid=10001,gid=10001
