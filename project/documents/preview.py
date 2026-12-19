@@ -7,6 +7,13 @@ from markupsafe import Markup
 
 from project.security.audit import log_security_event
 from project.security.controls import control_enabled
+from .storage import read_document
+
+
+def render_stored_document(document):
+    """Load stored bytes and pass their text through the preview renderer."""
+    content = read_document(document.storage_id).decode('utf-8')
+    return render_document_preview(document, content)
 
 
 def render_document_preview(document, content: str):

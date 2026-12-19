@@ -9,8 +9,8 @@ The application factory and configuration are in `project/__init__.py` and `conf
 ## Data flow and trust boundaries
 
 1. A user signs in and sends authenticated requests to Flask routes.
-2. Access control loads document metadata from SQLite; the Flask route passes its storage ID to the storage handler, which returns file content.
-3. The route passes content to the preview renderer and fixed Jinja template; the resulting HTML returns through Flask to the browser.
+2. Access control loads document metadata from SQLite; the route passes the authorized document to the preview helper, which reads its storage ID through the storage handler.
+3. The storage handler returns raw bytes to the preview module, which decodes and renders them through the fixed Jinja template. The HTML response returns to Flask and then the browser.
 4. The import route selects an entry from the local synthetic catalog and stores it as a document.
 5. Selected denials and template/markup-like inputs append allowlisted events to JSONL and the `docshield.security` logger.
 
