@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">DocShield</title>
+  <path fill="#0d6efd" d="M32 3 56 12v17c0 15-9.8 25.8-24 32C17.8 54.8 8 44 8 29V12z"/>
+  <path fill="#fff" d="M22 17h15l9 9v22H22z"/>
+  <path fill="#dbeafe" d="M37 17v10h9z"/>
+  <path fill="#0d6efd" d="M27 33h14v2H27zm0 6h14v2H27z"/>
+</svg>

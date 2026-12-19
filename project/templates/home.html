@@ -1,0 +1,25 @@
+{% extends "_base.html" %}
+{% block title %}Workspace overview{% endblock %}
+{% block content %}
+<section class="welcome-panel mb-3">
+  <div><p class="eyebrow mb-2">YOUR WORKSPACE</p><h2 class="mb-2">Welcome back, {{ current_user.email.split('@')[0]|replace('.', ' ')|title }}</h2><p>Access recent documents and organization workspaces.</p></div>
+  <div class="welcome-actions"><a class="btn btn-success" href="{{ url_for('documents.new') }}">Create document</a><a class="btn btn-outline-secondary" href="{{ url_for('documents.import_resource') }}">Import document</a></div>
+</section>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><section class="stat-card"><p class="stat-label">Documents</p><div class="stat-value">{{ documents|length }}</div><span class="stat-footnote">Across your workspaces</span></section></div>
+  <div class="col-md-4"><section class="stat-card"><p class="stat-label">Organizations</p><div class="stat-value">{{ memberships|length }}</div><span class="stat-footnote">Active memberships</span></section></div>
+  <div class="col-md-4"><section class="stat-card"><p class="stat-label">Access level</p><div class="stat-value">{{ memberships[0].role|title if memberships else 'Member' }}</div><span class="stat-footnote">Workspace permissions</span></section></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-8"><section class="content-panel">
+    <div class="section-heading"><div><h2>Recent documents</h2><p class="text-secondary small mb-0">Documents shared with your organizations</p></div><a class="small" href="{{ url_for('documents.index') }}">View all</a></div>
+    {% if documents %}<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Document</th><th>Organization</th><th>Updated</th><th></th></tr></thead><tbody>
+    {% for document in documents[:6] %}<tr><td><a href="{{ url_for('documents.detail', document_id=document.id) }}">{{ document.title }}</a><div class="small text-secondary">{{ document.description }}</div></td><td>{{ document.tenant.name }}</td><td>{{ document.updated_at.strftime('%d %b %Y') }}</td><td><a href="{{ url_for('documents.preview', document_id=document.id) }}">Open</a></td></tr>{% endfor %}
+    </tbody></table></div>{% else %}<div class="empty-state"><h3>No documents yet</h3><p>Create a document to start your workspace library.</p><a class="btn btn-success" href="{{ url_for('documents.new') }}">Create document</a></div>{% endif %}
+  </section></div>
+  <div class="col-lg-4"><section class="content-panel mb-3"><div class="section-heading"><h2>Organizations</h2><span class="status-pill">{{ memberships|length }} active</span></div>
+    {% for membership in memberships %}<div class="org-row"><div><strong>{{ membership.tenant.name }}</strong><div class="small text-secondary">{{ membership.role|title }}</div></div><span class="org-mark">{{ membership.tenant.name[0]|upper }}</span></div>{% else %}<p class="text-secondary mb-0">No organization memberships are available.</p>{% endfor %}
+  </section>
+  {% if items %}<section class="content-panel"><div class="section-heading"><h2>Personal items</h2></div>{% for item in items %}<div class="org-row"><span>{{ item.name }}</span><span class="small text-secondary">{{ item.notes }}</span></div>{% endfor %}</section>{% endif %}</div>
+</div>
+{% endblock %}

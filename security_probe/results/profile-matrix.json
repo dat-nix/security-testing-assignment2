@@ -1,0 +1,575 @@
+{
+  "attacks": [
+    "idor",
+    "path_traversal",
+    "ssti",
+    "stored_xss"
+  ],
+  "case_count_per_attack": 30,
+  "generated_at_utc": "2026-12-19T10:34:33.875206+00:00",
+  "profiles": {
+    "all-defenses": [
+      "idor",
+      "path_traversal",
+      "ssti",
+      "stored_xss"
+    ],
+    "idor-only": [
+      "idor"
+    ],
+    "no-defense": [],
+    "path-traversal-only": [
+      "path_traversal"
+    ],
+    "ssti-only": [
+      "ssti"
+    ],
+    "stored-xss-only": [
+      "stored_xss"
+    ]
+  },
+  "results": [
+    {
+      "actual": "demonstrable",
+      "attack": "idor",
+      "blocked_count": 0,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": null,
+      "errors": [],
+      "evidence": {
+        "denied_previews": 0,
+        "foreign_document_previews": 30
+      },
+      "execution": "same app control disabled",
+      "expected": "demonstrable",
+      "false_rejection_rate": 0.0,
+      "impact_count": 30,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "disabled in lab profile",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "no-defense"
+    },
+    {
+      "actual": "demonstrable",
+      "attack": "path_traversal",
+      "blocked_count": 0,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": null,
+      "errors": [],
+      "evidence": {
+        "rejected_paths": 0,
+        "sentinel_reads": 30
+      },
+      "execution": "same app control disabled",
+      "expected": "demonstrable",
+      "false_rejection_rate": 0.0,
+      "impact_count": 30,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "disabled in lab profile",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "no-defense"
+    },
+    {
+      "actual": "demonstrable",
+      "attack": "ssti",
+      "blocked_count": 0,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": null,
+      "errors": [],
+      "evidence": {
+        "arithmetic_evaluated": 30,
+        "expressions_rendered_literally": 0
+      },
+      "execution": "same app control disabled",
+      "expected": "demonstrable",
+      "false_rejection_rate": 0.0,
+      "impact_count": 30,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "disabled in lab profile",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "no-defense"
+    },
+    {
+      "actual": "demonstrable",
+      "attack": "stored_xss",
+      "blocked_count": 0,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": null,
+      "errors": [],
+      "evidence": {
+        "csp_header_present": false,
+        "escaped_markup_responses": 0,
+        "raw_markup_responses": 30
+      },
+      "execution": "same app control disabled",
+      "expected": "demonstrable",
+      "false_rejection_rate": 0.0,
+      "impact_count": 30,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "disabled in lab profile",
+      "outcome_metric": "Response markup only; browser execution is checked separately",
+      "passed": true,
+      "profile": "no-defense"
+    },
+    {
+      "actual": "blocked",
+      "attack": "idor",
+      "blocked_count": 30,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": "C-02",
+      "errors": [],
+      "evidence": {
+        "denied_previews": 30,
+        "foreign_document_previews": 0
+      },
+      "execution": "actual application control function",
+      "expected": "blocked",
+      "false_rejection_rate": 0.0,
+      "impact_count": 0,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "project.documents.access.find_document_for_member",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "idor-only"
+    },
+    {
+      "actual": "demonstrable",
+      "attack": "path_traversal",
+      "blocked_count": 0,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": null,
+      "errors": [],
+      "evidence": {
+        "rejected_paths": 0,
+        "sentinel_reads": 30
+      },
+      "execution": "same app control disabled",
+      "expected": "demonstrable",
+      "false_rejection_rate": 0.0,
+      "impact_count": 30,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "disabled in lab profile",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "idor-only"
+    },
+    {
+      "actual": "demonstrable",
+      "attack": "ssti",
+      "blocked_count": 0,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": null,
+      "errors": [],
+      "evidence": {
+        "arithmetic_evaluated": 30,
+        "expressions_rendered_literally": 0
+      },
+      "execution": "same app control disabled",
+      "expected": "demonstrable",
+      "false_rejection_rate": 0.0,
+      "impact_count": 30,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "disabled in lab profile",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "idor-only"
+    },
+    {
+      "actual": "demonstrable",
+      "attack": "stored_xss",
+      "blocked_count": 0,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": null,
+      "errors": [],
+      "evidence": {
+        "csp_header_present": false,
+        "escaped_markup_responses": 0,
+        "raw_markup_responses": 30
+      },
+      "execution": "same app control disabled",
+      "expected": "demonstrable",
+      "false_rejection_rate": 0.0,
+      "impact_count": 30,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "disabled in lab profile",
+      "outcome_metric": "Response markup only; browser execution is checked separately",
+      "passed": true,
+      "profile": "idor-only"
+    },
+    {
+      "actual": "demonstrable",
+      "attack": "idor",
+      "blocked_count": 0,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": null,
+      "errors": [],
+      "evidence": {
+        "denied_previews": 0,
+        "foreign_document_previews": 30
+      },
+      "execution": "same app control disabled",
+      "expected": "demonstrable",
+      "false_rejection_rate": 0.0,
+      "impact_count": 30,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "disabled in lab profile",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "path-traversal-only"
+    },
+    {
+      "actual": "blocked",
+      "attack": "path_traversal",
+      "blocked_count": 30,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": "C-03",
+      "errors": [],
+      "evidence": {
+        "rejected_paths": 30,
+        "sentinel_reads": 0
+      },
+      "execution": "actual application control function",
+      "expected": "blocked",
+      "false_rejection_rate": 0.0,
+      "impact_count": 0,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "project.documents.storage.resolve_document_path",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "path-traversal-only"
+    },
+    {
+      "actual": "demonstrable",
+      "attack": "ssti",
+      "blocked_count": 0,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": null,
+      "errors": [],
+      "evidence": {
+        "arithmetic_evaluated": 30,
+        "expressions_rendered_literally": 0
+      },
+      "execution": "same app control disabled",
+      "expected": "demonstrable",
+      "false_rejection_rate": 0.0,
+      "impact_count": 30,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "disabled in lab profile",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "path-traversal-only"
+    },
+    {
+      "actual": "demonstrable",
+      "attack": "stored_xss",
+      "blocked_count": 0,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": null,
+      "errors": [],
+      "evidence": {
+        "csp_header_present": false,
+        "escaped_markup_responses": 0,
+        "raw_markup_responses": 30
+      },
+      "execution": "same app control disabled",
+      "expected": "demonstrable",
+      "false_rejection_rate": 0.0,
+      "impact_count": 30,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "disabled in lab profile",
+      "outcome_metric": "Response markup only; browser execution is checked separately",
+      "passed": true,
+      "profile": "path-traversal-only"
+    },
+    {
+      "actual": "demonstrable",
+      "attack": "idor",
+      "blocked_count": 0,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": null,
+      "errors": [],
+      "evidence": {
+        "denied_previews": 0,
+        "foreign_document_previews": 30
+      },
+      "execution": "same app control disabled",
+      "expected": "demonstrable",
+      "false_rejection_rate": 0.0,
+      "impact_count": 30,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "disabled in lab profile",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "ssti-only"
+    },
+    {
+      "actual": "demonstrable",
+      "attack": "path_traversal",
+      "blocked_count": 0,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": null,
+      "errors": [],
+      "evidence": {
+        "rejected_paths": 0,
+        "sentinel_reads": 30
+      },
+      "execution": "same app control disabled",
+      "expected": "demonstrable",
+      "false_rejection_rate": 0.0,
+      "impact_count": 30,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "disabled in lab profile",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "ssti-only"
+    },
+    {
+      "actual": "blocked",
+      "attack": "ssti",
+      "blocked_count": 30,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": "C-04",
+      "errors": [],
+      "evidence": {
+        "arithmetic_evaluated": 0,
+        "expressions_rendered_literally": 30
+      },
+      "execution": "actual application control function",
+      "expected": "blocked",
+      "false_rejection_rate": 0.0,
+      "impact_count": 0,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "project.documents.preview.render_document_preview",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "ssti-only"
+    },
+    {
+      "actual": "demonstrable",
+      "attack": "stored_xss",
+      "blocked_count": 0,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": null,
+      "errors": [],
+      "evidence": {
+        "csp_header_present": false,
+        "escaped_markup_responses": 0,
+        "raw_markup_responses": 30
+      },
+      "execution": "same app control disabled",
+      "expected": "demonstrable",
+      "false_rejection_rate": 0.0,
+      "impact_count": 30,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "disabled in lab profile",
+      "outcome_metric": "Response markup only; browser execution is checked separately",
+      "passed": true,
+      "profile": "ssti-only"
+    },
+    {
+      "actual": "demonstrable",
+      "attack": "idor",
+      "blocked_count": 0,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": null,
+      "errors": [],
+      "evidence": {
+        "denied_previews": 0,
+        "foreign_document_previews": 30
+      },
+      "execution": "same app control disabled",
+      "expected": "demonstrable",
+      "false_rejection_rate": 0.0,
+      "impact_count": 30,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "disabled in lab profile",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "stored-xss-only"
+    },
+    {
+      "actual": "demonstrable",
+      "attack": "path_traversal",
+      "blocked_count": 0,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": null,
+      "errors": [],
+      "evidence": {
+        "rejected_paths": 0,
+        "sentinel_reads": 30
+      },
+      "execution": "same app control disabled",
+      "expected": "demonstrable",
+      "false_rejection_rate": 0.0,
+      "impact_count": 30,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "disabled in lab profile",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "stored-xss-only"
+    },
+    {
+      "actual": "demonstrable",
+      "attack": "ssti",
+      "blocked_count": 0,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": null,
+      "errors": [],
+      "evidence": {
+        "arithmetic_evaluated": 30,
+        "expressions_rendered_literally": 0
+      },
+      "execution": "same app control disabled",
+      "expected": "demonstrable",
+      "false_rejection_rate": 0.0,
+      "impact_count": 30,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "disabled in lab profile",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "stored-xss-only"
+    },
+    {
+      "actual": "blocked",
+      "attack": "stored_xss",
+      "blocked_count": 30,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": "C-05",
+      "errors": [],
+      "evidence": {
+        "csp_header_present": true,
+        "escaped_markup_responses": 30,
+        "raw_markup_responses": 0
+      },
+      "execution": "actual application control function",
+      "expected": "blocked",
+      "false_rejection_rate": 0.0,
+      "impact_count": 0,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "Jinja autoescaping in the fixed preview template",
+      "outcome_metric": "Response markup only; browser execution is checked separately",
+      "passed": true,
+      "profile": "stored-xss-only"
+    },
+    {
+      "actual": "blocked",
+      "attack": "idor",
+      "blocked_count": 30,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": "C-02",
+      "errors": [],
+      "evidence": {
+        "denied_previews": 30,
+        "foreign_document_previews": 0
+      },
+      "execution": "actual application control function",
+      "expected": "blocked",
+      "false_rejection_rate": 0.0,
+      "impact_count": 0,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "project.documents.access.find_document_for_member",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "all-defenses"
+    },
+    {
+      "actual": "blocked",
+      "attack": "path_traversal",
+      "blocked_count": 30,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": "C-03",
+      "errors": [],
+      "evidence": {
+        "rejected_paths": 30,
+        "sentinel_reads": 0
+      },
+      "execution": "actual application control function",
+      "expected": "blocked",
+      "false_rejection_rate": 0.0,
+      "impact_count": 0,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "project.documents.storage.resolve_document_path",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "all-defenses"
+    },
+    {
+      "actual": "blocked",
+      "attack": "ssti",
+      "blocked_count": 30,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": "C-04",
+      "errors": [],
+      "evidence": {
+        "arithmetic_evaluated": 0,
+        "expressions_rendered_literally": 30
+      },
+      "execution": "actual application control function",
+      "expected": "blocked",
+      "false_rejection_rate": 0.0,
+      "impact_count": 0,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "project.documents.preview.render_document_preview",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "all-defenses"
+    },
+    {
+      "actual": "blocked",
+      "attack": "stored_xss",
+      "blocked_count": 30,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": "C-05",
+      "errors": [],
+      "evidence": {
+        "csp_header_present": true,
+        "escaped_markup_responses": 30,
+        "raw_markup_responses": 0
+      },
+      "execution": "actual application control function",
+      "expected": "blocked",
+      "false_rejection_rate": 0.0,
+      "impact_count": 0,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "Jinja autoescaping in the fixed preview template",
+      "outcome_metric": "Response markup only; browser execution is checked separately",
+      "passed": true,
+      "profile": "all-defenses"
+    }
+  ],
+  "schema_version": 2,
+  "summary": {
+    "failed": 0,
+    "passed": 24,
+    "total": 24
+  },
+  "target": "One Flask app with temporary SQLite and document files",
+  "test_only": true
+}

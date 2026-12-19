@@ -1,0 +1,54 @@
+{% extends "_base.html" %}
+{% block title %}Documents{% endblock %}
+{% block content %}
+<section class="content-panel p-4 p-lg-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+      <h2 class="h4 mb-1">Organization documents</h2>
+      <p class="text-secondary mb-0">Browse documents shared with your organizations.</p>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-primary" href="{{ url_for('documents.import_resource') }}">Import documents</a>
+      <a class="btn btn-success" href="{{ url_for('documents.new') }}">Create document</a>
+    </div>
+  </div>
+  {% if documents %}
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead><tr><th>Title</th><th>Organization</th><th>Description</th><th>Updated</th><th>Actions</th></tr></thead>
+      <tbody>
+      {% for document in documents %}
+        <tr>
+          <td><a href="{{ url_for('documents.detail', document_id=document.id) }}">{{ document.title }}</a></td>
+          <td>{{ document.tenant.name }}</td>
+          <td>{{ document.description }}</td>
+          <td>{{ document.updated_at.strftime('%Y-%m-%d') }}</td>
+          <td class="text-nowrap">
+            <a href="{{ url_for('documents.preview', document_id=document.id) }}">Preview</a>
+            · <a href="{{ url_for('documents.download', document_id=document.id) }}">Download</a>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="mb-0">No documents are available. Create a document or browse the company library.</p>
+  {% endif %}
+</section>
+<section class="mt-4" aria-labelledby="organizations-heading">
+  <h2 id="organizations-heading" class="h5 mb-3">Your organizations</h2>
+  <div class="row g-3">
+  {% for membership in memberships %}
+    <div class="col-md-6">
+      <div class="content-panel p-3">
+        <strong>{{ membership.tenant.name }}</strong>
+        <span class="text-secondary">· {{ membership.role }}</span>
+      </div>
+    </div>
+  {% else %}
+    <div class="col-12"><p class="text-secondary">You are not a member of an organization.</p></div>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}

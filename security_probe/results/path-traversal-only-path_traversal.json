@@ -1,0 +1,44 @@
+{
+  "attacks": [
+    "path_traversal"
+  ],
+  "case_count_per_attack": 30,
+  "generated_at_utc": "2026-12-19T10:30:45.184196+00:00",
+  "profiles": {
+    "path-traversal-only": [
+      "path_traversal"
+    ]
+  },
+  "results": [
+    {
+      "actual": "blocked",
+      "attack": "path_traversal",
+      "blocked_count": 30,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": "C-03",
+      "errors": [],
+      "evidence": {
+        "rejected_paths": 30,
+        "sentinel_reads": 0
+      },
+      "execution": "actual application control function",
+      "expected": "blocked",
+      "false_rejection_rate": 0.0,
+      "impact_count": 0,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "project.documents.storage.resolve_document_path",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "path-traversal-only"
+    }
+  ],
+  "schema_version": 2,
+  "summary": {
+    "failed": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "target": "One Flask app with temporary SQLite and document files",
+  "test_only": true
+}

@@ -1,0 +1,44 @@
+{
+  "attacks": [
+    "idor"
+  ],
+  "case_count_per_attack": 30,
+  "generated_at_utc": "2026-12-19T10:30:44.500010+00:00",
+  "profiles": {
+    "idor-only": [
+      "idor"
+    ]
+  },
+  "results": [
+    {
+      "actual": "blocked",
+      "attack": "idor",
+      "blocked_count": 30,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": "C-02",
+      "errors": [],
+      "evidence": {
+        "denied_previews": 30,
+        "foreign_document_previews": 0
+      },
+      "execution": "actual application control function",
+      "expected": "blocked",
+      "false_rejection_rate": 0.0,
+      "impact_count": 0,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "project.documents.access.find_document_for_member",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "idor-only"
+    }
+  ],
+  "schema_version": 2,
+  "summary": {
+    "failed": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "target": "One Flask app with temporary SQLite and document files",
+  "test_only": true
+}

@@ -1,0 +1,26 @@
+{% extends "_base.html" %}
+{% from "_formshelper.html" import render_field %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <section class="content-panel p-4 p-lg-5">
+      <form method="post" action="{{ url_for('documents.edit', document_id=document.id) if mode == 'edit' else url_for('documents.create') }}">
+        {{ form.csrf_token }}
+        <div class="mb-3">{{ form.tenant_id.label(class="form-label") }}{{ render_field(form.tenant_id, class="form-select") }}</div>
+        <div class="mb-3">{{ form.title.label(class="form-label") }}{{ render_field(form.title, class="form-control") }}</div>
+        <div class="mb-3">{{ form.description.label(class="form-label") }}{{ render_field(form.description, class="form-control") }}</div>
+        <div class="mb-4">{{ form.content.label(class="form-label") }}{{ render_field(form.content, class="form-control", rows="14") }}<div class="form-text">Maximum size: 500,000 characters.</div></div>
+        <button class="btn btn-success" type="submit">{{ 'Save changes' if mode == 'edit' else 'Create document' }}</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('documents.index') }}">Cancel</a>
+      </form>
+    </section>
+  </div>
+  <div class="col-lg-4">
+    <aside class="content-panel p-4">
+      <h2 class="h5">Document details</h2>
+      <p class="mb-0 text-secondary">Select an organization and add the information your team needs to keep on hand.</p>
+    </aside>
+  </div>
+</div>
+{% endblock %}
