@@ -23,7 +23,7 @@ from project.models import Document, Membership, Tenant
 from project.security.audit import log_security_event
 from .access import find_document_for_member
 from .forms import DocumentForm, ImportForm
-from .preview import render_document_preview
+from .preview import render_stored_document
 from .providers import MOCK_RESOURCES, get_mock_resource
 from .storage import delete_document, read_document, read_requested_path, write_document
 
@@ -92,14 +92,18 @@ def _read_document_or_404(document: Document) -> bytes:
     try:
         return read_document(document.storage_id)
     except (OSError, ValueError) as exc:
-        log_security_event(
-            'document.storage_read_failed',
-            actor_user_id=current_user.id,
-            document_id=document.id,
-            endpoint=request.endpoint,
-            reason=type(exc).__name__,
-        )
+        _log_storage_read_failure(document, exc)
         abort(404)
+
+
+def _log_storage_read_failure(document: Document, error: Exception) -> None:
+    log_security_event(
+        'document.storage_read_failed',
+        actor_user_id=current_user.id,
+        document_id=document.id,
+        endpoint=request.endpoint,
+        reason=type(error).__name__,
+    )
 
 
 def _read_requested_path_or_404(document: Document, path_value: str) -> bytes:
@@ -232,8 +236,11 @@ def detail(document_id: str):
 @login_required
 def preview(document_id: str):
     document, _membership = _get_document(document_id)
-    content = _read_document_or_404(document).decode('utf-8')
-    return render_document_preview(document, content)
+    try:
+        return render_stored_document(document)
+    except (OSError, ValueError, UnicodeError) as exc:
+        _log_storage_read_failure(document, exc)
+        abort(404)
 
 
 @documents_blueprint.route('/<string:document_id>/download')

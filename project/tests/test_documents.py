@@ -92,6 +92,19 @@ class DocumentTests(BaseTestCase):
         self.assertIn('attachment;', download.headers['Content-Disposition'])
         self.assertIn(b'Literal template text: {{ 6 * 7 }}', download.data)
 
+    def test_missing_preview_storage_returns_not_found(self):
+        user, tenant, _membership = self.create_member(
+            'owner@missing-file.example.com', 'TestPass!2026', 'Missing File Organization'
+        )
+        self.login(user.email, 'TestPass!2026')
+        self.create_document(tenant.id)
+        document = db.session.scalar(select(Document).where(Document.title == 'Research Notes'))
+        (Path(self._storage_path) / f'{document.storage_id}.txt').unlink()
+
+        response = self.app.get(f'/documents/{document.id}/preview')
+
+        self.assertEqual(response.status_code, 404)
+
     def test_authorized_edit_and_delete_manage_private_content(self):
         user, tenant, _membership = self.create_member(
             'owner@manage.example.com', 'TestPass!2026', 'Manage Test Organization'
