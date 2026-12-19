@@ -14,6 +14,20 @@ class ProbeTests(unittest.TestCase):
                     self.assertEqual(result['actual'], 'demonstrable', result)
                     self.assertEqual(result['impact_count'], CASE_COUNT)
                     self.assertEqual(result['legitimate_cases_accepted'], CASE_COUNT)
+                    sample = result['evidence']['sample']
+                    self.assertEqual(sample['http_status'], 200)
+                    self.assertIn('document_id', sample)
+                    if attack == 'idor':
+                        self.assertIn('PRIVATE TENANT CASE', sample['document_text'])
+                        self.assertEqual(sample['document_tenant'], 'Northstar Probe Organization')
+                    elif attack == 'path_traversal':
+                        self.assertEqual(sample['sentinel_filename'], 'sentinel.txt')
+                        self.assertIn('SYNTHETIC SENTINEL', sample['sentinel_content'])
+                    elif attack == 'ssti':
+                        self.assertEqual(sample['evaluated_output'], 'Arithmetic marker: 49')
+                    elif attack == 'stored_xss':
+                        self.assertTrue(sample['raw_html_in_response'])
+                        self.assertFalse(sample['browser_javascript_execution_measured'])
         finally:
             target.close()
 

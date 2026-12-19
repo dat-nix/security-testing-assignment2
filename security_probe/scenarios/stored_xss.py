@@ -2,6 +2,7 @@ def run(target):
     impacts = blocked = 0
     errors = []
     csp_present = None
+    sample = None
     for document_id, payload, index in target.documents['stored_xss']:
         response = target.northstar_client.get(f'/documents/{document_id}/preview')
         raw = payload.encode() in response.data
@@ -13,6 +14,16 @@ def run(target):
         else:
             errors.append(f'case_{index:02d}_unexpected_{response.status_code}')
         csp_present = bool(response.headers.get('Content-Security-Policy'))
+        if sample is None:
+            sample = {
+                'document_id': document_id,
+                'stored_document_content': payload,
+                'http_status': response.status_code,
+                'raw_html_in_response': raw,
+                'escaped_html_in_response': escaped,
+                'csp_header_present': csp_present,
+                'browser_javascript_execution_measured': False,
+            }
     legitimate = target._check_legitimate()
     protected = target.app.config['SECURITY_CONTROLS']['stored_xss']
     return target._result(
@@ -22,5 +33,6 @@ def run(target):
             'raw_markup_responses': impacts,
             'escaped_markup_responses': blocked,
             'csp_header_present': csp_present,
+            'sample': sample,
         },
     )

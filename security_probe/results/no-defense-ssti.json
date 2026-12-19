@@ -3,7 +3,7 @@
     "ssti"
   ],
   "case_count_per_attack": 30,
-  "generated_at_utc": "2026-12-19T10:30:43.013385+00:00",
+  "generated_at_utc": "2026-12-19T11:07:40.162768+00:00",
   "profiles": {
     "no-defense": []
   },
@@ -18,7 +18,14 @@
       "errors": [],
       "evidence": {
         "arithmetic_evaluated": 30,
-        "expressions_rendered_literally": 0
+        "expressions_rendered_literally": 0,
+        "sample": {
+          "document_id": "bbf9d0782f04423b98dcfb2b4cc30574",
+          "evaluated_output": "Arithmetic marker: 49",
+          "http_status": 200,
+          "literal_output": null,
+          "stored_document_text": "Arithmetic marker: {{ 7 * 7 }}"
+        }
       },
       "execution": "same app control disabled",
       "expected": "demonstrable",

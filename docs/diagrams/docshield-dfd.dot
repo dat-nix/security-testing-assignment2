@@ -22,24 +22,24 @@ digraph DocShield {
     label="log_security_event()\nproject/security/\naudit.py\ndocshield.security"];
 
   P_idor [shape=circle, pos="445,400!", width=1.3, height=1.3,
-    label="find_document_for_\nmember()\nproject/security/\nidor.py\nNo member → 404"];
+    label="find_document_for_\nmember()\nproject/documents/\naccess.py\nTenant lookup"];
   P_storage [shape=circle, pos="445,255!", width=1.3, height=1.3,
     label="read_document()\nwrite_document()\nproject/documents/\nstorage.py"];
   P_path [shape=circle, pos="640,255!", width=1.3, height=1.3,
-    label="resolve_document_\npath()\nproject/security/\npath_traversal.py"];
+    label="resolve_document_\npath()\nproject/documents/\nstorage.py"];
   P_preview [shape=circle, pos="640,115!", width=1.3, height=1.3,
-    label="render_document_\npreview()\nproject/security/\nssti.py"];
+    label="render_document_\npreview()\nproject/documents/\npreview.py"];
 
   DS_db [shape=plain, pos="810,400!", label=<
     <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
       <TR><TD BORDER="1" SIDES="T" WIDTH="180" HEIGHT="3"></TD></TR>
-      <TR><TD><B>app.db</B><BR/>Users, memberships, documents<BR/>SQLite</TD></TR>
+      <TR><TD><B>app.db</B><BR/>Tenants, users, memberships<BR/>Documents<BR/>SQLite</TD></TR>
       <TR><TD BORDER="1" SIDES="B" WIDTH="180" HEIGHT="3"></TD></TR>
     </TABLE>>];
   DS_files [shape=plain, pos="850,255!", label=<
     <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
       <TR><TD BORDER="1" SIDES="T" WIDTH="185" HEIGHT="3"></TD></TR>
-      <TR><TD><B>instance/documents/</B><BR/>Private .txt files</TD></TR>
+      <TR><TD><B>instance/documents/</B><BR/>Private &lt;storage_id&gt;.txt files</TD></TR>
       <TR><TD BORDER="1" SIDES="B" WIDTH="185" HEIGHT="3"></TD></TR>
     </TABLE>>];
   DS_template [shape=plain, pos="850,115!", label=<

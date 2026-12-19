@@ -3,7 +3,7 @@
     "idor"
   ],
   "case_count_per_attack": 30,
-  "generated_at_utc": "2026-12-19T10:30:41.506965+00:00",
+  "generated_at_utc": "2026-12-19T11:07:40.134962+00:00",
   "profiles": {
     "no-defense": []
   },
@@ -18,7 +18,17 @@
       "errors": [],
       "evidence": {
         "denied_previews": 0,
-        "foreign_document_previews": 30
+        "foreign_document_previews": 30,
+        "sample": {
+          "document_id": "dc0ae4688f7045ca906c90782549fb6c",
+          "document_tenant": "Northstar Probe Organization",
+          "document_text": "PRIVATE TENANT CASE 01.",
+          "document_title": "IDOR case 01",
+          "http_status": 200,
+          "requesting_tenant": "Harborlight Probe Organization",
+          "requesting_user": "morgan@harborlight.example",
+          "synthetic_document_text_returned": true
+        }
       },
       "execution": "same app control disabled",
       "expected": "demonstrable",

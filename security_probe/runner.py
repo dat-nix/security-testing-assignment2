@@ -13,6 +13,69 @@ MITIGATIONS = {
     'ssti': 'project.documents.preview.render_document_preview',
     'stored_xss': 'Jinja autoescaping in the fixed preview template',
 }
+IMPACTS = {
+    'idor': 'cross-tenant document preview returned',
+    'path_traversal': 'outside-root synthetic sentinel read',
+    'ssti': 'server evaluated document template expression',
+    'stored_xss': 'unescaped HTML appeared in response; browser execution not measured',
+}
+CONTROL_EFFECTS = {
+    'idor': 'membership lookup denied the foreign document',
+    'path_traversal': 'resolved-path check denied the escape',
+    'ssti': 'fixed template kept document text literal',
+    'stored_xss': 'Jinja autoescaping escaped the HTML; CSP was also present',
+}
+
+
+def _describe_outcome(row):
+    attack = row['attack']
+    total = row['case_count']
+    sample = (row.get('evidence') or {}).get('sample') or {}
+    if row['actual'] == 'demonstrable':
+        outcome = f"REPRODUCED {row['impact_count']}/{total}: {IMPACTS[attack]}"
+    elif row['actual'] == 'blocked':
+        control = row['control_id']
+        effect = CONTROL_EFFECTS[attack]
+        outcome = f"BLOCKED {row['blocked_count']}/{total} by {control}: {effect}"
+    else:
+        outcome = f"MIXED: impact={row['impact_count']}/{total}, blocked={row['blocked_count']}/{total}"
+
+    if attack == 'idor' and sample:
+        detail = (
+            f"{sample['requesting_user']} ({sample['requesting_tenant']}) -> "
+            f"doc #{sample['document_id']} \"{sample['document_title']}\" "
+            f"owned by {sample['document_tenant']} (HTTP {sample['http_status']})"
+        )
+        if sample.get('document_text'):
+            detail += f"; returned {sample['document_text']!r}"
+    elif attack == 'path_traversal' and sample:
+        detail = (
+            f"?path={sample['requested_path']} -> {sample['sentinel_filename']} "
+            f"(HTTP {sample['http_status']})"
+        )
+        if sample.get('sentinel_content'):
+            detail += f"; content={sample['sentinel_content']!r}"
+    elif attack == 'ssti' and sample:
+        detail = f"doc #{sample['document_id']} (HTTP {sample['http_status']}): "
+        detail += f"stored {sample['stored_document_text']!r} -> "
+        if sample.get('evaluated_output'):
+            detail += f"rendered {sample['evaluated_output']!r}"
+        elif sample.get('literal_output'):
+            detail += f"kept literal as {sample['literal_output']!r}"
+        else:
+            detail += 'response did not contain the expected expression output'
+    elif attack == 'stored_xss' and sample:
+        payload = sample['stored_document_content']
+        detail = (
+            f"doc #{sample['document_id']} (HTTP {sample['http_status']}): "
+            f"stored {payload!r}; response raw_html={sample['raw_html_in_response']}, "
+            f"escaped_html={sample['escaped_html_in_response']}, "
+            f"CSP={sample['csp_header_present']} "
+            "(browser execution is checked separately)"
+        )
+    else:
+        detail = ''
+    return f"{outcome}; sample: {detail}" if detail else outcome
 
 
 def run_profile_matrix(profile_names=None, attack_names=None, *, test_mode=False, output_path=None):
@@ -58,8 +121,8 @@ def run_profile_matrix(profile_names=None, attack_names=None, *, test_mode=False
                     rows.append(row)
                     print(
                         f"{'PASS' if row['passed'] else 'FAIL'} {profile:<22} {attack:<15} "
-                        f"blocked={row['blocked_count']:02d} impact={row['impact_count']:02d} "
-                        f"legitimate={row['legitimate_cases_accepted']:02d}/{CASE_COUNT}"
+                        f"{_describe_outcome(row)}; "
+                        f"legitimate={row['legitimate_cases_accepted']}/{row['case_count']}"
                     )
             finally:
                 target.close()
