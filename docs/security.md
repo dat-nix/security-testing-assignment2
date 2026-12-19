@@ -43,7 +43,7 @@ The matrix runs 30 distinct synthetic cases for each of four attacks under six p
 | Each single-control profile | 1/4 | 90 | 120/120 |
 | `all-defenses` | 4/4 | 0 | 120/120 |
 
-Each cell ran 30 attack cases and accepted 30/30 ordinary cases; no errors were recorded. All 120 blocked cases in matching single-control and all-control cells produced their expected JSONL audit event. The separate [Chromium browser observation](../security_probe/results/browser-demo.json) saw the synthetic marker in the no-defense response and no marker with `stored-xss-only`; CSP was absent and present, respectively. The browser check parsed the actual rendered response saved to a temporary local file. It is not a cross-browser test.
+Each cell ran 30 attack cases and accepted 30/30 ordinary cases; no errors were recorded. All 240 blocked cases across matching single-control and all-control cells produced their expected JSONL audit event. The separate [Chromium browser observation](../security_probe/results/browser-demo.json) saw the synthetic marker in the no-defense response and no marker with `stored-xss-only`; CSP was absent and present, respectively. The browser check parsed the actual rendered response saved to a temporary local file. It is not a cross-browser test.
 
 ## Advantages and limits
 
