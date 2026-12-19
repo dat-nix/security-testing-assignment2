@@ -3,7 +3,7 @@
     "path_traversal"
   ],
   "case_count_per_attack": 30,
-  "generated_at_utc": "2026-12-19T10:30:42.212588+00:00",
+  "generated_at_utc": "2026-12-19T11:07:40.043835+00:00",
   "profiles": {
     "no-defense": []
   },
@@ -18,6 +18,14 @@
       "errors": [],
       "evidence": {
         "rejected_paths": 0,
+        "sample": {
+          "document_id": "5ada9087174f4854bd73e80c9cd8e851",
+          "http_status": 200,
+          "requested_path": "../outside-01/records/sentinel.txt",
+          "sentinel_content": "DOCSHIELD SYNTHETIC SENTINEL 01.",
+          "sentinel_content_returned": true,
+          "sentinel_filename": "sentinel.txt"
+        },
         "sentinel_reads": 30
       },
       "execution": "same app control disabled",

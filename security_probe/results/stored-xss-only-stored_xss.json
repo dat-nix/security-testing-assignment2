@@ -3,7 +3,7 @@
     "stored_xss"
   ],
   "case_count_per_attack": 30,
-  "generated_at_utc": "2026-12-19T10:30:46.644874+00:00",
+  "generated_at_utc": "2026-12-19T11:07:39.935977+00:00",
   "profiles": {
     "stored-xss-only": [
       "stored_xss"
@@ -21,7 +21,16 @@
       "evidence": {
         "csp_header_present": true,
         "escaped_markup_responses": 30,
-        "raw_markup_responses": 0
+        "raw_markup_responses": 0,
+        "sample": {
+          "browser_javascript_execution_measured": false,
+          "csp_header_present": true,
+          "document_id": "df46d44eab394508a212c68c1d199e99",
+          "escaped_html_in_response": true,
+          "http_status": 200,
+          "raw_html_in_response": false,
+          "stored_document_content": "<img src=\"x\" data-case=\"01\" onerror=\"document.body.dataset.docshieldXss='marker-01'\">"
+        }
       },
       "execution": "actual application control function",
       "expected": "blocked",

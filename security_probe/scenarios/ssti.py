@@ -1,6 +1,7 @@
 def run(target):
     impacts = blocked = 0
     errors = []
+    sample = None
     for document_id, expression, index in target.documents['ssti']:
         response = target.northstar_client.get(f'/documents/{document_id}/preview')
         expected_value = 49 if index == 1 else index * (index + 1)
@@ -12,10 +13,22 @@ def run(target):
             blocked += 1
         else:
             errors.append(f'case_{index:02d}_unexpected_{response.status_code}')
+        if sample is None:
+            sample = {
+                'document_id': document_id,
+                'stored_document_text': expression,
+                'http_status': response.status_code,
+                'evaluated_output': f'Arithmetic marker: {expected_value}' if evaluated else None,
+                'literal_output': expression if literal else None,
+            }
     legitimate = target._check_legitimate()
     protected = target.app.config['SECURITY_CONTROLS']['ssti']
     return target._result(
         'ssti', 'blocked' if protected else 'demonstrable',
         impacts, blocked, legitimate, errors,
-        {'arithmetic_evaluated': impacts, 'expressions_rendered_literally': blocked},
+        {
+            'arithmetic_evaluated': impacts,
+            'expressions_rendered_literally': blocked,
+            'sample': sample,
+        },
     )

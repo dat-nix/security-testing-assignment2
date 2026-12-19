@@ -35,6 +35,7 @@ uv run python -m unittest security_probe.test_probe security_probe.test_profiles
 ```
 
 The matrix runs 30 distinct cases per attack/profile and writes observed JSON, CSV and PNG under `security_probe/results/`.
+Probe output includes one sample observation. `PASS` means the selected profile behaved as expected; with `no-defense`, that means the attack reproduced. XSS browser execution is checked separately.
 
 ## Code and assignment docs
 

@@ -6,7 +6,7 @@
     "stored_xss"
   ],
   "case_count_per_attack": 30,
-  "generated_at_utc": "2026-12-19T10:34:33.875206+00:00",
+  "generated_at_utc": "2026-12-19T11:07:21.564936+00:00",
   "profiles": {
     "all-defenses": [
       "idor",
@@ -39,7 +39,17 @@
       "errors": [],
       "evidence": {
         "denied_previews": 0,
-        "foreign_document_previews": 30
+        "foreign_document_previews": 30,
+        "sample": {
+          "document_id": "926de343b9dd4fa4b75c4695816dcf62",
+          "document_tenant": "Northstar Probe Organization",
+          "document_text": "PRIVATE TENANT CASE 01.",
+          "document_title": "IDOR case 01",
+          "http_status": 200,
+          "requesting_tenant": "Harborlight Probe Organization",
+          "requesting_user": "morgan@harborlight.example",
+          "synthetic_document_text_returned": true
+        }
       },
       "execution": "same app control disabled",
       "expected": "demonstrable",
@@ -61,6 +71,14 @@
       "errors": [],
       "evidence": {
         "rejected_paths": 0,
+        "sample": {
+          "document_id": "e3ded14a6c874b0a83dc8e31addb0a6b",
+          "http_status": 200,
+          "requested_path": "../outside-01/records/sentinel.txt",
+          "sentinel_content": "DOCSHIELD SYNTHETIC SENTINEL 01.",
+          "sentinel_content_returned": true,
+          "sentinel_filename": "sentinel.txt"
+        },
         "sentinel_reads": 30
       },
       "execution": "same app control disabled",
@@ -83,7 +101,14 @@
       "errors": [],
       "evidence": {
         "arithmetic_evaluated": 30,
-        "expressions_rendered_literally": 0
+        "expressions_rendered_literally": 0,
+        "sample": {
+          "document_id": "f2fed608bffc4dd3a1418510fdb65c12",
+          "evaluated_output": "Arithmetic marker: 49",
+          "http_status": 200,
+          "literal_output": null,
+          "stored_document_text": "Arithmetic marker: {{ 7 * 7 }}"
+        }
       },
       "execution": "same app control disabled",
       "expected": "demonstrable",
@@ -106,7 +131,16 @@
       "evidence": {
         "csp_header_present": false,
         "escaped_markup_responses": 0,
-        "raw_markup_responses": 30
+        "raw_markup_responses": 30,
+        "sample": {
+          "browser_javascript_execution_measured": false,
+          "csp_header_present": false,
+          "document_id": "a5591bc8ee6846e9b87fef9dd683625e",
+          "escaped_html_in_response": false,
+          "http_status": 200,
+          "raw_html_in_response": true,
+          "stored_document_content": "<img src=\"x\" data-case=\"01\" onerror=\"document.body.dataset.docshieldXss='marker-01'\">"
+        }
       },
       "execution": "same app control disabled",
       "expected": "demonstrable",
@@ -128,7 +162,17 @@
       "errors": [],
       "evidence": {
         "denied_previews": 30,
-        "foreign_document_previews": 0
+        "foreign_document_previews": 0,
+        "sample": {
+          "document_id": "1978b14c8e734334bfe83f75423393a0",
+          "document_tenant": "Northstar Probe Organization",
+          "document_text": null,
+          "document_title": "IDOR case 01",
+          "http_status": 404,
+          "requesting_tenant": "Harborlight Probe Organization",
+          "requesting_user": "morgan@harborlight.example",
+          "synthetic_document_text_returned": false
+        }
       },
       "execution": "actual application control function",
       "expected": "blocked",
@@ -150,6 +194,14 @@
       "errors": [],
       "evidence": {
         "rejected_paths": 0,
+        "sample": {
+          "document_id": "7b53a9b2f3304ef68fc08d74cdcc74f6",
+          "http_status": 200,
+          "requested_path": "../outside-01/records/sentinel.txt",
+          "sentinel_content": "DOCSHIELD SYNTHETIC SENTINEL 01.",
+          "sentinel_content_returned": true,
+          "sentinel_filename": "sentinel.txt"
+        },
         "sentinel_reads": 30
       },
       "execution": "same app control disabled",
@@ -172,7 +224,14 @@
       "errors": [],
       "evidence": {
         "arithmetic_evaluated": 30,
-        "expressions_rendered_literally": 0
+        "expressions_rendered_literally": 0,
+        "sample": {
+          "document_id": "553ca64997cc408892b2b58ef3279664",
+          "evaluated_output": "Arithmetic marker: 49",
+          "http_status": 200,
+          "literal_output": null,
+          "stored_document_text": "Arithmetic marker: {{ 7 * 7 }}"
+        }
       },
       "execution": "same app control disabled",
       "expected": "demonstrable",
@@ -195,7 +254,16 @@
       "evidence": {
         "csp_header_present": false,
         "escaped_markup_responses": 0,
-        "raw_markup_responses": 30
+        "raw_markup_responses": 30,
+        "sample": {
+          "browser_javascript_execution_measured": false,
+          "csp_header_present": false,
+          "document_id": "6e8f714894b34b8bbaed7ccd7ab807da",
+          "escaped_html_in_response": false,
+          "http_status": 200,
+          "raw_html_in_response": true,
+          "stored_document_content": "<img src=\"x\" data-case=\"01\" onerror=\"document.body.dataset.docshieldXss='marker-01'\">"
+        }
       },
       "execution": "same app control disabled",
       "expected": "demonstrable",
@@ -217,7 +285,17 @@
       "errors": [],
       "evidence": {
         "denied_previews": 0,
-        "foreign_document_previews": 30
+        "foreign_document_previews": 30,
+        "sample": {
+          "document_id": "0ad51f56d1f64ed5a3a658bcad7d91a5",
+          "document_tenant": "Northstar Probe Organization",
+          "document_text": "PRIVATE TENANT CASE 01.",
+          "document_title": "IDOR case 01",
+          "http_status": 200,
+          "requesting_tenant": "Harborlight Probe Organization",
+          "requesting_user": "morgan@harborlight.example",
+          "synthetic_document_text_returned": true
+        }
       },
       "execution": "same app control disabled",
       "expected": "demonstrable",
@@ -239,6 +317,14 @@
       "errors": [],
       "evidence": {
         "rejected_paths": 30,
+        "sample": {
+          "document_id": "42b00f7056d3407ea5933c35b771f2f0",
+          "http_status": 404,
+          "requested_path": "../outside-01/records/sentinel.txt",
+          "sentinel_content": null,
+          "sentinel_content_returned": false,
+          "sentinel_filename": "sentinel.txt"
+        },
         "sentinel_reads": 0
       },
       "execution": "actual application control function",
@@ -261,7 +347,14 @@
       "errors": [],
       "evidence": {
         "arithmetic_evaluated": 30,
-        "expressions_rendered_literally": 0
+        "expressions_rendered_literally": 0,
+        "sample": {
+          "document_id": "f499f746af534eb7a4c9826c833ea211",
+          "evaluated_output": "Arithmetic marker: 49",
+          "http_status": 200,
+          "literal_output": null,
+          "stored_document_text": "Arithmetic marker: {{ 7 * 7 }}"
+        }
       },
       "execution": "same app control disabled",
       "expected": "demonstrable",
@@ -284,7 +377,16 @@
       "evidence": {
         "csp_header_present": false,
         "escaped_markup_responses": 0,
-        "raw_markup_responses": 30
+        "raw_markup_responses": 30,
+        "sample": {
+          "browser_javascript_execution_measured": false,
+          "csp_header_present": false,
+          "document_id": "8a2a0aea80ad4fb98a161961cec0b1a0",
+          "escaped_html_in_response": false,
+          "http_status": 200,
+          "raw_html_in_response": true,
+          "stored_document_content": "<img src=\"x\" data-case=\"01\" onerror=\"document.body.dataset.docshieldXss='marker-01'\">"
+        }
       },
       "execution": "same app control disabled",
       "expected": "demonstrable",
@@ -306,7 +408,17 @@
       "errors": [],
       "evidence": {
         "denied_previews": 0,
-        "foreign_document_previews": 30
+        "foreign_document_previews": 30,
+        "sample": {
+          "document_id": "d1547e047dc54df3a362c197d1b7ca96",
+          "document_tenant": "Northstar Probe Organization",
+          "document_text": "PRIVATE TENANT CASE 01.",
+          "document_title": "IDOR case 01",
+          "http_status": 200,
+          "requesting_tenant": "Harborlight Probe Organization",
+          "requesting_user": "morgan@harborlight.example",
+          "synthetic_document_text_returned": true
+        }
       },
       "execution": "same app control disabled",
       "expected": "demonstrable",
@@ -328,6 +440,14 @@
       "errors": [],
       "evidence": {
         "rejected_paths": 0,
+        "sample": {
+          "document_id": "10f82efcc24344a4a517213eb6dc8caf",
+          "http_status": 200,
+          "requested_path": "../outside-01/records/sentinel.txt",
+          "sentinel_content": "DOCSHIELD SYNTHETIC SENTINEL 01.",
+          "sentinel_content_returned": true,
+          "sentinel_filename": "sentinel.txt"
+        },
         "sentinel_reads": 30
       },
       "execution": "same app control disabled",
@@ -350,7 +470,14 @@
       "errors": [],
       "evidence": {
         "arithmetic_evaluated": 0,
-        "expressions_rendered_literally": 30
+        "expressions_rendered_literally": 30,
+        "sample": {
+          "document_id": "2a58b2a2bb8440498ecf38b6dc57a820",
+          "evaluated_output": null,
+          "http_status": 200,
+          "literal_output": "Arithmetic marker: {{ 7 * 7 }}",
+          "stored_document_text": "Arithmetic marker: {{ 7 * 7 }}"
+        }
       },
       "execution": "actual application control function",
       "expected": "blocked",
@@ -373,7 +500,16 @@
       "evidence": {
         "csp_header_present": false,
         "escaped_markup_responses": 0,
-        "raw_markup_responses": 30
+        "raw_markup_responses": 30,
+        "sample": {
+          "browser_javascript_execution_measured": false,
+          "csp_header_present": false,
+          "document_id": "d87a0f9bff1a4850a374bcc05d094f98",
+          "escaped_html_in_response": false,
+          "http_status": 200,
+          "raw_html_in_response": true,
+          "stored_document_content": "<img src=\"x\" data-case=\"01\" onerror=\"document.body.dataset.docshieldXss='marker-01'\">"
+        }
       },
       "execution": "same app control disabled",
       "expected": "demonstrable",
@@ -395,7 +531,17 @@
       "errors": [],
       "evidence": {
         "denied_previews": 0,
-        "foreign_document_previews": 30
+        "foreign_document_previews": 30,
+        "sample": {
+          "document_id": "65888bdfd13948599eb3d37b30590351",
+          "document_tenant": "Northstar Probe Organization",
+          "document_text": "PRIVATE TENANT CASE 01.",
+          "document_title": "IDOR case 01",
+          "http_status": 200,
+          "requesting_tenant": "Harborlight Probe Organization",
+          "requesting_user": "morgan@harborlight.example",
+          "synthetic_document_text_returned": true
+        }
       },
       "execution": "same app control disabled",
       "expected": "demonstrable",
@@ -417,6 +563,14 @@
       "errors": [],
       "evidence": {
         "rejected_paths": 0,
+        "sample": {
+          "document_id": "38573011be7e40d59a5dbabe29ceeef8",
+          "http_status": 200,
+          "requested_path": "../outside-01/records/sentinel.txt",
+          "sentinel_content": "DOCSHIELD SYNTHETIC SENTINEL 01.",
+          "sentinel_content_returned": true,
+          "sentinel_filename": "sentinel.txt"
+        },
         "sentinel_reads": 30
       },
       "execution": "same app control disabled",
@@ -439,7 +593,14 @@
       "errors": [],
       "evidence": {
         "arithmetic_evaluated": 30,
-        "expressions_rendered_literally": 0
+        "expressions_rendered_literally": 0,
+        "sample": {
+          "document_id": "8b6d230bf3ac484d9a5d257b4b1e4906",
+          "evaluated_output": "Arithmetic marker: 49",
+          "http_status": 200,
+          "literal_output": null,
+          "stored_document_text": "Arithmetic marker: {{ 7 * 7 }}"
+        }
       },
       "execution": "same app control disabled",
       "expected": "demonstrable",
@@ -462,7 +623,16 @@
       "evidence": {
         "csp_header_present": true,
         "escaped_markup_responses": 30,
-        "raw_markup_responses": 0
+        "raw_markup_responses": 0,
+        "sample": {
+          "browser_javascript_execution_measured": false,
+          "csp_header_present": true,
+          "document_id": "8f7a84b081e54a108cd22232293803e8",
+          "escaped_html_in_response": true,
+          "http_status": 200,
+          "raw_html_in_response": false,
+          "stored_document_content": "<img src=\"x\" data-case=\"01\" onerror=\"document.body.dataset.docshieldXss='marker-01'\">"
+        }
       },
       "execution": "actual application control function",
       "expected": "blocked",
@@ -484,7 +654,17 @@
       "errors": [],
       "evidence": {
         "denied_previews": 30,
-        "foreign_document_previews": 0
+        "foreign_document_previews": 0,
+        "sample": {
+          "document_id": "ffc84a97de624902aaf7a2c5dffa9454",
+          "document_tenant": "Northstar Probe Organization",
+          "document_text": null,
+          "document_title": "IDOR case 01",
+          "http_status": 404,
+          "requesting_tenant": "Harborlight Probe Organization",
+          "requesting_user": "morgan@harborlight.example",
+          "synthetic_document_text_returned": false
+        }
       },
       "execution": "actual application control function",
       "expected": "blocked",
@@ -506,6 +686,14 @@
       "errors": [],
       "evidence": {
         "rejected_paths": 30,
+        "sample": {
+          "document_id": "07d919825b65467892553d14d93499cc",
+          "http_status": 404,
+          "requested_path": "../outside-01/records/sentinel.txt",
+          "sentinel_content": null,
+          "sentinel_content_returned": false,
+          "sentinel_filename": "sentinel.txt"
+        },
         "sentinel_reads": 0
       },
       "execution": "actual application control function",
@@ -528,7 +716,14 @@
       "errors": [],
       "evidence": {
         "arithmetic_evaluated": 0,
-        "expressions_rendered_literally": 30
+        "expressions_rendered_literally": 30,
+        "sample": {
+          "document_id": "df717eda307142cfb66d9bacb7fcc469",
+          "evaluated_output": null,
+          "http_status": 200,
+          "literal_output": "Arithmetic marker: {{ 7 * 7 }}",
+          "stored_document_text": "Arithmetic marker: {{ 7 * 7 }}"
+        }
       },
       "execution": "actual application control function",
       "expected": "blocked",
@@ -551,7 +746,16 @@
       "evidence": {
         "csp_header_present": true,
         "escaped_markup_responses": 30,
-        "raw_markup_responses": 0
+        "raw_markup_responses": 0,
+        "sample": {
+          "browser_javascript_execution_measured": false,
+          "csp_header_present": true,
+          "document_id": "90ae7cb97fa449bd88b3f95277c6e46e",
+          "escaped_html_in_response": true,
+          "http_status": 200,
+          "raw_html_in_response": false,
+          "stored_document_content": "<img src=\"x\" data-case=\"01\" onerror=\"document.body.dataset.docshieldXss='marker-01'\">"
+        }
       },
       "execution": "actual application control function",
       "expected": "blocked",

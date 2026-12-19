@@ -169,17 +169,28 @@ class Target:
 
     def serve_local_app(self, port):
         server = make_server('127.0.0.1', port, self.app)
-        path_id = self.documents['path_traversal'][0][0]
-        xss_id = self.documents['stored_xss'][0][0]
-        ssti_id = self.documents['ssti'][0][0]
-        idor_id = self.documents['idor'][0][0]
+        idor_id, idor_content, _ = self.documents['idor'][0]
+        path_id, path_content, _, path_value, _sentinel = self.documents['path_traversal'][0]
+        ssti_id, ssti_content, _ = self.documents['ssti'][0]
+        xss_id, xss_content, _ = self.documents['stored_xss'][0]
         print(f'DocShield {self.profile}: http://127.0.0.1:{port}/login')
         print(f'Northstar: {NORTHSTAR_EMAIL} / {NORTHSTAR_PASSWORD}')
         print(f'Harborlight: {HARBORLIGHT_EMAIL} / {HARBORLIGHT_PASSWORD}')
-        print(f'IDOR document (sign in as Harborlight): /documents/{idor_id}/preview')
-        print(f'Path traversal download: /documents/{path_id}/download?path=../path_traversal_sentinel.txt')
-        print(f'SSTI preview: /documents/{ssti_id}/preview')
-        print(f'Stored XSS preview: /documents/{xss_id}/preview')
+        print(
+            f'IDOR: sign in as Harborlight, then GET /documents/{idor_id}/preview; '
+            f'Northstar document "IDOR case 01" contains {idor_content!r}'
+        )
+        print(
+            f'Path traversal: GET /documents/{path_id}/download?path={path_value}; '
+            f'sentinel.txt contains {path_content!r}'
+        )
+        print(
+            f'SSTI: GET /documents/{ssti_id}/preview; stored content is {ssti_content!r}'
+        )
+        print(
+            f'Stored XSS: GET /documents/{xss_id}/preview; stored content is {xss_content!r}; '
+            'the harmless marker changes a local DOM property'
+        )
         print('Bound to 127.0.0.1; debug off; Ctrl+C stops the server.')
         try:
             server.serve_forever()
