@@ -39,6 +39,10 @@ Threat modeling is a structured design activity that connects architecture eleme
 - **Denial of service (TM-08):** repeated expensive authentication and unbounded aggregate storage could exhaust resources. Request and document size limits bound individual inputs; quotas and rate limits are absent.
 - **Elevation of privilege (TM-06, TM-09):** template evaluation could expose or execute operations available in the server process, and a viewer may attempt management actions. Fixed template source and explicit owner/editor role checks address these cases.
 
+**Fig. 1. DocShield STRIDE threat model and two-phase Stored XSS flow.**
+
+![DocShield STRIDE threat model](diagrams/final.webp)
+
 The likelihood and impact discussion is qualitative and scoped to local evaluation with synthetic content. It is a prioritization aid, not a CVSS score. Real sensitive records or network exposure would raise confidentiality and availability impact.
 
 | Threat ID | STRIDE | Representative threat | Existing control / residual gap |
@@ -52,6 +56,18 @@ The likelihood and impact discussion is qualitative and scoped to local evaluati
 | TM-07 | Tampering | Stored markup changes a reader's browser DOM on preview. | Autoescape is enabled by production/all-defenses profiles; the lab profile emits raw markup. |
 | TM-08 | Denial of Service | Expensive login or aggregate file growth exhausts local resources. | Per-request/document bounds; no rate limit or aggregate quota. |
 | TM-09 | Elevation of Privilege | Viewer invokes a management operation or changes selected tenant. | Owner/editor membership checked on mutations; policy is app-level. |
+
+### C. Threat and mitigation matrix
+
+| Threat | STRIDE | DFD component flow | Attack or risk scenario | Implemented mitigation | Verification |
+|---|---|---|---|---|---|
+| **T1: IDOR (CWE-639)** | Information disclosure; elevation of privilege | Flask Portal → Access Control (`project/documents/access.py`) → SQLite | An authenticated Harborlight user can use Northstar's document key to pass the unscoped lookup. The probe demonstrates read access; edit and delete use the same lookup. | Validate a 1–32 character lowercase hex key, then join `Document` with `Membership` for the current user. Denials return 404 and append `document.lookup_denied`. | `no-defense`: 30/30 preview impacts. `idor-only` and `all-defenses`: 30/30 blocked; 30/30 legitimate cases accepted per cell. |
+| **T2: Path Traversal (CWE-22)** | Information disclosure | Flask Portal → Storage Handler (`project/documents/storage.py`) → Local Files | The Docker lab's `?path=` download parameter can resolve outside `instance/documents/` and read a file inside the disposable container. | Require a 32-hex storage ID, resolve the candidate, require its parent to equal the resolved root, and open with `O_NOFOLLOW` where available. Rejections return 404 and append `document.requested_path_rejected`. | `no-defense`: 30/30 synthetic sentinel impacts. `path-traversal-only` and `all-defenses`: 30/30 blocked; 30/30 legitimate cases accepted per cell. |
+| **T3: SSTI (CWE-1336)** | Elevation of privilege; information disclosure | Storage Handler → Template Engine (`project/documents/preview.py`) → Flask Portal | Stored content is compiled with `jinja2.Template(...).render()`, evaluating the harmless arithmetic cases and a checked-in synthetic file marker. | Keep template source fixed; pass document text as a value to `render_template('documents/preview.html', ...)`. Template-like content is logged as `document.ssti_input_rendered_as_data`. | `no-defense`: 30/30 expressions evaluated. `ssti-only` and `all-defenses`: 30/30 rendered literally; 30/30 legitimate cases accepted per cell. |
+| **T4: Stored XSS (CWE-79)** | Tampering; elevation of privilege | Template Engine → Flask Portal → Victim Browser (two phases) | Phase 1 stores raw synthetic markup. Phase 2 marks content safe and omits CSP, allowing the local browser marker to execute. | Pass plain text to Jinja autoescaping. CSP is enabled with the control; `X-Content-Type-Options: nosniff` is also configured. Downloads remain `text/plain` attachments. Markup cases append `document.preview_markup_escaped`. | `no-defense`: 30/30 raw-markup responses; Chromium observed the marker. `stored-xss-only` and `all-defenses`: 30/30 escaped, CSP present; Chromium observed no marker. |
+| **Cross-cutting: audit trail** | Repudiation | Flask Portal → Audit logger (`project/security/audit.py`) → JSONL file | Selected denials and anomalies need a local record; file-sink failure is not simulated in this matrix. | Send allowlisted events to `docshield.security` and append JSONL at `AUDIT_LOG_PATH`. Matrix denials have matching events. | All 240 blocked cases across matching single-control and all-control cells have the expected JSONL event. |
+
+The local JSONL file defaults to `instance/audit.jsonl`; Compose configures `/data/audit.jsonl`. The Compose `/data` directory is a tmpfs and is lost when the container is removed. The file is local and mutable, so it is not tamper-evident or non-repudiation evidence. Audit logging is detective, not preventive.
 
 ## III. Attack-Specific Controls
 
@@ -91,9 +107,9 @@ Application, probe and presentation commands are in `README.md` and `docs/presen
 
 ## V. Results
 
-The application regression suite passed **46/46 tests** using `uv run python -m unittest discover -s project/tests -v`. The probe suite passed **4/4 tests** using `uv run python -m unittest security_probe.test_probe security_probe.test_profiles -v`. These are results from the current one-app checkout.
+The application regression suite passed **47/47 tests** using `uv run python -m unittest discover -s project/tests -v`. The probe suite passed **5/5 tests** using `uv run python -m unittest security_probe.test_probe security_probe.test_profiles -v`. These are results from the current one-app checkout at commit `e79bde9`.
 
-The generated matrix recorded **24/24 expected outcomes** across six profiles and four attacks. The no-defense profile demonstrated 30/30 cases for each attack. Each single-control profile blocked 30/30 cases for its matching attack and demonstrated all 30 cases for the other three. All-defenses blocked 30/30 cases for every attack. Every cell accepted 30/30 legitimate document cases; the observed false-rejection rate was 0/30 per cell. These are deterministic synthetic observations, not statistical evidence.
+The generated matrix recorded **24/24 expected outcomes** across six profiles and four attacks. The no-defense profile demonstrated 30/30 cases for each attack. Each single-control profile blocked 30/30 cases for its matching attack and demonstrated all 30 cases for the other three. All-defenses blocked 30/30 cases for every attack. Across matching single-control and all-control cells, **240/240 blocked attacks** produced the expected JSONL event. Every cell accepted 30/30 legitimate document cases; the observed false-rejection rate was 0/30 per cell. These are deterministic synthetic observations, not statistical evidence.
 
 The recorded browser check used Chromium 159.0.8154.58 beta to parse the preview HTML rendered by the Flask test client and saved to a temporary local file. The synthetic DOM marker was observed under `no-defense` and absent under `stored-xss-only`; the corresponding application responses had no CSP and a CSP header, respectively. The record is in `security_probe/results/browser-demo.json`. This demonstrates browser interpretation of the rendered content but is not a cross-browser or full interactive browser suite.
 
