@@ -57,6 +57,9 @@ class Config(object):
     DOCUMENT_STORAGE_PATH = os.environ.get(
         'DOCUMENT_STORAGE_PATH', os.path.join(basedir, 'instance', 'documents')
     )
+    AUDIT_LOG_PATH = os.environ.get(
+        'AUDIT_LOG_PATH', os.path.join(basedir, 'instance', 'audit.jsonl')
+    )
     LAB_PATH_SENTINEL = os.path.join(
         basedir, 'security_probe', 'fixtures', 'path_traversal_sentinel.txt'
     )

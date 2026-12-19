@@ -23,12 +23,18 @@ def run(target):
             }
     legitimate = target._check_legitimate()
     protected = target.app.config['SECURITY_CONTROLS']['ssti']
+    audit_event = 'document.ssti_input_rendered_as_data'
+    audited = target.audit_event_count(audit_event)
+    if protected and audited != blocked:
+        errors.append(f'audit_jsonl_{audit_event}_{audited}_of_{blocked}')
     return target._result(
         'ssti', 'blocked' if protected else 'demonstrable',
         impacts, blocked, legitimate, errors,
         {
             'arithmetic_evaluated': impacts,
             'expressions_rendered_literally': blocked,
+            'audit_event': audit_event,
+            'audit_events_persisted': audited,
             'sample': sample,
         },
     )

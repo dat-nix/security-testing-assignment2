@@ -26,6 +26,10 @@ def run(target):
             }
     legitimate = target._check_legitimate()
     protected = target.app.config['SECURITY_CONTROLS']['stored_xss']
+    audit_event = 'document.preview_markup_escaped'
+    audited = target.audit_event_count(audit_event)
+    if protected and audited != blocked:
+        errors.append(f'audit_jsonl_{audit_event}_{audited}_of_{blocked}')
     return target._result(
         'stored_xss', 'blocked' if protected else 'demonstrable',
         impacts, blocked, legitimate, errors,
@@ -33,6 +37,8 @@ def run(target):
             'raw_markup_responses': impacts,
             'escaped_markup_responses': blocked,
             'csp_header_present': csp_present,
+            'audit_event': audit_event,
+            'audit_events_persisted': audited,
             'sample': sample,
         },
     )

@@ -119,9 +119,16 @@ def run_profile_matrix(profile_names=None, attack_names=None, *, test_mode=False
                         and not row['errors']
                     )
                     rows.append(row)
+                    evidence = row.get('evidence') or {}
+                    audit_suffix = ''
+                    if protected and evidence.get('audit_event'):
+                        audit_suffix = (
+                            f"; audit JSONL {evidence['audit_events_persisted']}/"
+                            f"{row['blocked_count']} ({evidence['audit_event']})"
+                        )
                     print(
                         f"{'PASS' if row['passed'] else 'FAIL'} {profile:<22} {attack:<15} "
-                        f"{_describe_outcome(row)}; "
+                        f"{_describe_outcome(row)}{audit_suffix}; "
                         f"legitimate={row['legitimate_cases_accepted']}/{row['case_count']}"
                     )
             finally:

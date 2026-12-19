@@ -1,6 +1,6 @@
 {
   "browser": "Chromium 159.0.8154.58 beta",
-  "method": "Chromium parsed preview HTML rendered by the Flask test client and saved to a local temporary file; no external request was made.",
+  "method": "Chromium parsed the local Flask test-client preview saved to a temporary file; background networking disabled.",
   "results": [
     {
       "profile": "no-defense",

@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from .profiles import ATTACKS
@@ -36,6 +37,31 @@ class ProbeTests(unittest.TestCase):
         try:
             isolation = target.verify_probe_isolation()
             self.assertTrue(all(isolation.values()), isolation)
+        finally:
+            target.close()
+
+    def test_hardened_attacks_are_blocked_and_persisted_to_jsonl(self):
+        target = Target('all-defenses', case_count=1)
+        try:
+            expected_events = {
+                'idor': 'document.lookup_denied',
+                'path_traversal': 'document.requested_path_rejected',
+                'ssti': 'document.ssti_input_rendered_as_data',
+                'stored_xss': 'document.preview_markup_escaped',
+            }
+            for attack, event in expected_events.items():
+                with self.subTest(attack=attack):
+                    result = target.run_scenario(attack)
+                    self.assertEqual(result['actual'], 'blocked', result)
+                    self.assertEqual(result['evidence']['audit_event'], event)
+                    self.assertEqual(result['evidence']['audit_events_persisted'], 1)
+
+            audit_records = [
+                json.loads(line)
+                for line in (target._root / 'audit.jsonl').read_text(encoding='utf-8').splitlines()
+            ]
+            logged_events = {record['event'] for record in audit_records}
+            self.assertTrue(set(expected_events.values()).issubset(logged_events))
         finally:
             target.close()
 
