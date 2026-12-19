@@ -1,0 +1,36 @@
+{% extends "_base.html" %}
+{% from "_formshelper.html" import render_field %}
+{% block title %}Admin: Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="content-panel h-100 p-4">
+      <h2 class="h5 mb-4">Monthly Active Users</h2>
+      <p class="display-4 text-center mb-3">{{ kpi_mau }}</p>
+      <p class="text-secondary">Total number of users logged in during the last 30 days.</p>
+      <a href="{{ url_for('users.admin_view_users') }}" class="btn btn-primary">View all users</a>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="content-panel h-100 p-4">
+      <h2 class="h5 mb-4">Total Accounts</h2>
+      <p class="display-4 text-center mb-3">{{ kpi_total_users }}</p>
+      <p class="text-secondary">Registered DocShield accounts.</p>
+      <a href="{{ url_for('users.admin_view_users') }}" class="btn btn-primary">View all users</a>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="content-panel h-100 p-4">
+      <h2 class="h5 mb-4">MAU as % of Accounts</h2>
+      <p class="display-4 text-center mb-3">{{ kpi_mau_percentage }}%</p>
+      <p class="text-secondary">Monthly active users as a share of registered accounts.</p>
+      <a href="{{ url_for('users.admin_view_users') }}" class="btn btn-primary">View all users</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

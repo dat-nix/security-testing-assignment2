@@ -1,0 +1,18 @@
+{% extends "_base.html" %}
+{% block title %}Preview: {{ document.title }}{% endblock %}
+{% block content %}
+<section class="content-panel p-4 p-lg-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+      <p class="text-secondary mb-1">{{ document.tenant.name }}</p>
+      <h2 class="h3 mb-0">{{ document.title }}</h2>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-primary" href="{{ url_for('documents.download', document_id=document.id) }}">Download</a>
+      <a class="btn btn-outline-secondary" href="{{ url_for('documents.detail', document_id=document.id) }}">Document details</a>
+    </div>
+  </div>
+  <p class="text-secondary">{{ document.description }}</p>
+  <pre class="document-preview mb-0">{{ content }}</pre>
+</section>
+{% endblock %}

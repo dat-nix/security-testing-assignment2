@@ -1,0 +1,28 @@
+services:
+  docshield:
+    build: .
+    image: docshield-ctf:local
+    ports:
+      - "127.0.0.1:5000:5000"
+    environment:
+      APP_SETTINGS: config.ContainerLabConfig
+      DATABASE_URL: sqlite:////data/app.db
+      DOCUMENT_STORAGE_PATH: /data/documents
+    read_only: true
+    tmpfs:
+      - /data:rw,noexec,nosuid,size=64m,mode=0700,uid=10001,gid=10001
+      - /tmp:rw,noexec,nosuid,size=16m,mode=1777
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    networks:
+      - lab
+
+networks:
+  lab:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"

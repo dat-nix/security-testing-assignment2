@@ -1,0 +1,18 @@
+{% extends "_base.html" %}
+{% from "_formshelper.html" import render_field %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="auth-card"><p class="eyebrow">GET STARTED</p><h2 class="h4 mb-1">Create your account</h2><p class="text-secondary mb-4">Set up your DocShield workspace.</p>
+    <form action="{{ url_for('users.register') }}" method="post">
+      {{ form.csrf_token }}
+      <div class="mb-3">{{ form.email.label(class="form-label") }}{{ render_field(form.email, class="form-control", placeholder="name@company.com", autocomplete="email") }}</div>
+      <div class="mb-3">{{ form.password.label(class="form-label") }}{{ render_field(form.password, class="form-control", placeholder="Password", autocomplete="new-password") }}</div>
+      <div class="mb-4">{{ form.confirm.label(class="form-label") }}{{ render_field(form.confirm, class="form-control", placeholder="Confirm password", autocomplete="new-password") }}</div>
+      <button type="submit" class="btn btn-success w-100">Create account</button>
+    </form>
+    <p class="auth-footnote mb-0">Already have an account? <a href="{{ url_for('users.login') }}">Sign in</a></p>
+  </section>
+  <aside class="auth-aside"><span class="auth-aside-mark">D</span><p class="eyebrow">DOCSHIELD WORKSPACE</p><h2>Bring your organization’s documents together.</h2><p>Create a workspace to organize team documents and make shared information easier to manage.</p><div class="auth-aside-points"><span>Team document library</span><span>Organization workspaces</span><span>Simple access management</span></div></aside>
+</div>
+{% endblock %}

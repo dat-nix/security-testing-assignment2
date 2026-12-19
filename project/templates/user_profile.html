@@ -1,0 +1,37 @@
+{% extends "_base.html" %}
+{% from "_formshelper.html" import render_field %}
+{% block title %}User Profile{% endblock %}
+
+{% block content %}
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="content-panel h-100 p-4">
+      <h2 class="h5 mb-3">Account</h2>
+      <p class="mb-0">{{ current_user.email }}</p>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="content-panel h-100 p-4">
+      <h2 class="h5 mb-3">Account Actions</h2>
+      <div class="d-grid gap-2">
+        <a class="btn btn-outline-secondary" href="{{ url_for('users.user_password_change') }}">Change Password</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="content-panel h-100 p-4">
+      <h2 class="h5 mb-3">Account activity</h2>
+      <p>Member since: {{ current_user.registered_on.strftime("%d %B %Y") }}</p>
+      {% if current_user.last_logged_in is not none %}
+      <p>Last sign-in: {{ current_user.last_logged_in.strftime("%d %B %Y") }}</p>
+      {% else %}
+      <p>First time logged in. Welcome!</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,2 @@
+DOCSHIELD SYNTHETIC SSTI FILE READ
+This fixture contains no real credentials or private data.

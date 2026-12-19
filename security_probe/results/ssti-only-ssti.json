@@ -1,0 +1,44 @@
+{
+  "attacks": [
+    "ssti"
+  ],
+  "case_count_per_attack": 30,
+  "generated_at_utc": "2026-12-19T10:30:45.902997+00:00",
+  "profiles": {
+    "ssti-only": [
+      "ssti"
+    ]
+  },
+  "results": [
+    {
+      "actual": "blocked",
+      "attack": "ssti",
+      "blocked_count": 30,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": "C-04",
+      "errors": [],
+      "evidence": {
+        "arithmetic_evaluated": 0,
+        "expressions_rendered_literally": 30
+      },
+      "execution": "actual application control function",
+      "expected": "blocked",
+      "false_rejection_rate": 0.0,
+      "impact_count": 0,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "project.documents.preview.render_document_preview",
+      "outcome_metric": "Synthetic attack impact through the Flask route",
+      "passed": true,
+      "profile": "ssti-only"
+    }
+  ],
+  "schema_version": 2,
+  "summary": {
+    "failed": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "target": "One Flask app with temporary SQLite and document files",
+  "test_only": true
+}

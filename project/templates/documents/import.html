@@ -1,0 +1,29 @@
+{% extends "_base.html" %}
+{% from "_formshelper.html" import render_field %}
+{% block title %}Import documents{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <section class="content-panel p-4 p-lg-5">
+      <h2 class="h4 mb-2">Choose a source</h2>
+      <p class="text-secondary">Select a document from your organization’s available resources.</p>
+      <form method="post" action="{{ url_for('documents.import_resource') }}">
+        {{ form.csrf_token }}
+        <div class="mb-3">{{ form.tenant_id.label(class="form-label") }}{{ render_field(form.tenant_id, class="form-select") }}</div>
+        <div class="mb-4">{{ form.resource_id.label(class="form-label") }}{{ render_field(form.resource_id, class="form-select") }}</div>
+        <button class="btn btn-success" type="submit">Import document</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('documents.index') }}">Cancel</a>
+      </form>
+    </section>
+  </div>
+  <div class="col-lg-5">
+    <aside class="content-panel p-4">
+      <h2 class="h5">Company library</h2>
+      <ul class="mb-0">
+        <li>Employee Handbook</li>
+        <li>Incident Response Checklist</li>
+      </ul>
+    </aside>
+  </div>
+</div>
+{% endblock %}

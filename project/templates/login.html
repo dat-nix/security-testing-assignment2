@@ -1,0 +1,17 @@
+{% extends "_base.html" %}
+{% from "_formshelper.html" import render_field %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="auth-card"><p class="eyebrow">ACCOUNT ACCESS</p><h2 class="h4 mb-1">Sign in to your workspace</h2><p class="text-secondary mb-4">Enter your account details to continue.</p>
+    <form action="{{ url_for('users.login') }}" method="post">
+      {{ form.csrf_token }}
+      <div class="mb-3">{{ form.email.label(class="form-label") }}{{ render_field(form.email, class="form-control", placeholder="name@company.com", autocomplete="username") }}</div>
+      <div class="mb-4">{{ form.password.label(class="form-label") }}{{ render_field(form.password, class="form-control", placeholder="Password", autocomplete="current-password") }}</div>
+      <button type="submit" class="btn btn-success w-100">Sign in</button>
+    </form>
+    <p class="auth-footnote mb-0">New to DocShield? <a href="{{ url_for('users.register') }}">Create an account</a></p>
+  </section>
+  <aside class="auth-aside"><span class="auth-aside-mark">D</span><p class="eyebrow">DOCUMENT WORKSPACE</p><h2>Everything your team needs, in one place.</h2><p>Organize company documents, work across teams, and keep important information easy to find.</p><div class="auth-aside-points"><span>Organization workspaces</span><span>Document previews and downloads</span><span>Shared company library</span></div></aside>
+</div>
+{% endblock %}

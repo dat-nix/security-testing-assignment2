@@ -1,0 +1,43 @@
+{
+  "attacks": [
+    "stored_xss"
+  ],
+  "case_count_per_attack": 30,
+  "generated_at_utc": "2026-12-19T10:30:43.749483+00:00",
+  "profiles": {
+    "no-defense": []
+  },
+  "results": [
+    {
+      "actual": "demonstrable",
+      "attack": "stored_xss",
+      "blocked_count": 0,
+      "browser_execution_measured": false,
+      "case_count": 30,
+      "control_id": null,
+      "errors": [],
+      "evidence": {
+        "csp_header_present": false,
+        "escaped_markup_responses": 0,
+        "raw_markup_responses": 30
+      },
+      "execution": "same app control disabled",
+      "expected": "demonstrable",
+      "false_rejection_rate": 0.0,
+      "impact_count": 30,
+      "legitimate_cases_accepted": 30,
+      "mitigation": "disabled in lab profile",
+      "outcome_metric": "Response markup only; browser execution is checked separately",
+      "passed": true,
+      "profile": "no-defense"
+    }
+  ],
+  "schema_version": 2,
+  "summary": {
+    "failed": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "target": "One Flask app with temporary SQLite and document files",
+  "test_only": true
+}

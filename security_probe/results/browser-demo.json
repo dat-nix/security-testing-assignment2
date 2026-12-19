@@ -1,0 +1,27 @@
+{
+  "browser": "Chromium 159.0.8154.58 beta",
+  "method": "Chromium parsed preview HTML rendered by the Flask test client and saved to a local temporary file; no external request was made.",
+  "results": [
+    {
+      "profile": "no-defense",
+      "response_status": 200,
+      "csp_header_present_on_app_response": false,
+      "browser_marker": "marker-01",
+      "expected": "executed",
+      "actual": "executed",
+      "passed": true,
+      "browser_return_code": 0
+    },
+    {
+      "profile": "stored-xss-only",
+      "response_status": 200,
+      "csp_header_present_on_app_response": true,
+      "browser_marker": null,
+      "expected": "not-executed",
+      "actual": "not-executed",
+      "passed": true,
+      "browser_return_code": 0
+    }
+  ],
+  "passed": true
+}
