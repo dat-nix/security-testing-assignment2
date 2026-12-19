@@ -42,6 +42,8 @@ Probe output includes one sample observation. `PASS` means the selected profile 
 - Controls: `project/documents/access.py`, `storage.py`, `preview.py`, `project/templates/documents/preview.html`
 - Probe: `security_probe/scenarios/`
 - [Architecture and DFD](docs/architecture.md) · [Security and results](docs/security.md)
-- [Report](docs/report-draft.md) · [Presentation](docs/presentation.md) · [Upstream and MIT attribution](docs/upstream-attribution.md)
+- [Report](docs/report-draft.md) · [Presentation outline](docs/presentation.md) · [Student completion templates](docs/student-completion.md)
 
-Complete the guest-speaker reflection and AI/authorship templates yourself.
+## Attribution
+
+Based on [flask-app-blueprint](https://github.com/jelmerdejong/flask-app-blueprint), commit `f152e8d715e1330907087d78c4127d66ccdd2887` (Copyright (c) 2017 Jelmer de Jong, MIT; upstream `LICENSE` retained). Reused Flask/auth setup, migrations, the per-user `Item` example and Bootstrap/Jinja patterns; simplified email workflows and added tenant/document features, controls, probes and the local lab. Bootstrap vendor notice: `project/static/vendor/LICENSE.bootstrap.txt`.
