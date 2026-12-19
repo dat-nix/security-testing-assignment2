@@ -16,7 +16,7 @@ The application factory and configuration are in `project/__init__.py` and `conf
 
 The trust boundary is the Flask process and its local stores. Tenant IDs in the shared database and separate Python modules are not independent isolation. In the Docker lab, the container has no host mounts, uses temporary storage, and its published port is bound to loopback. The custom bridge disables IP masquerading, and the app makes no external requests. The local audit file survives app restarts; Docker writes it under `/data`, a tmpfs that is lost when the container is removed.
 
-The DFD is at [docshield-dfd.png](diagrams/docshield-dfd.png), with editable Graphviz source at [docshield-dfd.dot](diagrams/docshield-dfd.dot). The feature paths shown match the current code map above.
+The final threat-model diagram, including the system DFD and Stored XSS sequence, is [docshield-threat-model.webp](diagrams/docshield-threat-model.webp). The feature paths shown match the current code map above.
 
 ## Data model
 

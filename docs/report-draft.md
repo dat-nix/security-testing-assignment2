@@ -26,7 +26,7 @@ The application factory in `project/__init__.py` configures Flask, SQLAlchemy, F
 
 `User` has a Bcrypt password hash. `Tenant` has many memberships and documents. `Membership` joins a user to a tenant, has a unique `(tenant_id, user_id)` constraint and constrains its role to `owner`, `editor` or `viewer`. `Document` belongs to one tenant and stores a generated document key, creator, title, description and unique storage identifier. The document body is not stored in the metadata row. A user may belong to more than one tenant; access is determined from the membership associated with the requested document.
 
-Entry points include registration and authentication forms, the tenant dashboard, document list/create/import/detail/preview/download/edit/delete routes, and local migration and seed commands. The import catalog in `project/documents/providers.py` is checked-in Python data; it performs no HTTP request and accepts no URL or destination host. SSRF is out of scope. Runtime dependencies are local Python packages, SQLite, the configured filesystem and the browser. Browser requests, the Flask process, local persistence, and trusted template source versus document data are the principal boundaries. The existing [DFD](diagrams/docshield-dfd.png) shows the current components and flows; it contains no remote importer, cloud store or isolated worker.
+Entry points include registration and authentication forms, the tenant dashboard, document list/create/import/detail/preview/download/edit/delete routes, and local migration and seed commands. The import catalog in `project/documents/providers.py` is checked-in Python data; it performs no HTTP request and accepts no URL or destination host. SSRF is out of scope. Runtime dependencies are local Python packages, SQLite, the configured filesystem and the browser. Browser requests, the Flask process, local persistence, and trusted template source versus document data are the principal boundaries. Figure 1 is the final threat-model diagram; it shows the implemented components and Stored XSS's two-phase flow, with no remote importer, cloud store or isolated worker.
 
 ### B. STRIDE analysis
 
@@ -41,7 +41,7 @@ Threat modeling is a structured design activity that connects architecture eleme
 
 **Fig. 1. DocShield STRIDE threat model and two-phase Stored XSS flow.**
 
-![DocShield STRIDE threat model](diagrams/final.webp)
+![DocShield STRIDE threat model](diagrams/docshield-threat-model.webp)
 
 The likelihood and impact discussion is qualitative and scoped to local evaluation with synthetic content. It is a prioritization aid, not a CVSS score. Real sensitive records or network exposure would raise confidentiality and availability impact.
 
