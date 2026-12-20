@@ -8,3 +8,4 @@ app.db
 *.db
 *.sqlite*
 instance/
+docs/

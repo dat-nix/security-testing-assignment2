@@ -38,12 +38,11 @@ The matrix runs 30 distinct cases per attack/profile and writes observed JSON, C
 Probe output includes one sample observation. `PASS` means the selected profile behaved as expected; with `no-defense`, that means the attack reproduced. XSS browser execution is checked separately.
 Security events append to `instance/audit.jsonl` locally and `/data/audit.jsonl` in Docker.
 
-## Code and assignment docs
+## Code map
 
-- Controls: `project/documents/access.py`, `storage.py`, `preview.py`, `project/templates/documents/preview.html`
-- Probe: `security_probe/scenarios/`
-- [Architecture and DFD](docs/architecture.md) · [Security and results](docs/security.md)
-- [Report](docs/report-draft.md) · [Presentation outline](docs/presentation.md) · [Student completion templates](docs/student-completion.md)
+- Authentication: `project/users/`
+- Tenant documents, preview and storage: `project/documents/`
+- Local security probes: `security_probe/`
 
 ## Attribution
 
