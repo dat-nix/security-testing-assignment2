@@ -23,9 +23,16 @@ from project.models import Document, Membership, Tenant
 from project.security.audit import log_security_event
 from .access import find_document_for_member
 from .forms import DocumentForm, ImportForm
-from .preview import render_stored_document
 from .providers import MOCK_RESOURCES, get_mock_resource
-from .storage import delete_document, read_document, read_requested_path, write_document
+from .storage import (
+    MAX_DOCUMENT_BYTES,
+    create_stored_document,
+    delete_stored_document,
+    load_and_render_preview,
+    read_document,
+    read_requested_path,
+    update_stored_document,
+)
 
 
 documents_blueprint = Blueprint('documents', __name__, url_prefix='/documents')
@@ -68,24 +75,17 @@ def _membership_for_tenant(tenant_id: int, memberships: list[Membership]) -> Mem
     return next((membership for membership in memberships if membership.tenant_id == tenant_id), None)
 
 
-def _create_document(tenant_id: int, title: str, description: str, content: str) -> Document:
-    storage_id = write_document(content)
-    document = Document(
-        tenant_id=tenant_id,
-        created_by_id=current_user.id,
-        title=title.strip(),
-        description=(description or '').strip(),
-        storage_id=storage_id,
-        content_type='text/plain',
-    )
-    try:
-        db.session.add(document)
-        db.session.commit()
-    except SQLAlchemyError:
-        db.session.rollback()
-        delete_document(storage_id)
-        raise
-    return document
+def _document_content(form) -> str:
+    upload = form.document_file.data
+    if upload and upload.filename:
+        content = upload.stream.read(MAX_DOCUMENT_BYTES + 1)
+        if len(content) > MAX_DOCUMENT_BYTES:
+            raise ValueError(f'Document files must be at most {MAX_DOCUMENT_BYTES} bytes.')
+        try:
+            return content.decode('utf-8')
+        except UnicodeDecodeError as error:
+            raise ValueError('Upload a valid UTF-8 text file.') from error
+    return form.content.data or ''
 
 
 def _read_document_or_404(document: Document) -> bytes:
@@ -164,12 +164,17 @@ def create():
             )
             abort(403)
         try:
-            document = _create_document(
+            content = _document_content(form)
+            document = create_stored_document(
                 membership.tenant_id,
+                current_user.id,
                 form.title.data,
                 form.description.data,
-                form.content.data,
+                content,
             )
+        except ValueError as error:
+            form.document_file.errors.append(str(error))
+            return render_template('documents/form.html', form=form, heading='Create document', mode='create'), 400
         except (OSError, SQLAlchemyError):
             db.session.rollback()
             flash('The document could not be saved.', 'danger')
@@ -210,8 +215,9 @@ def import_resource():
                 )
                 abort(400)
             try:
-                document = _create_document(
+                document = create_stored_document(
                     membership.tenant_id,
+                    current_user.id,
                     resource['title'],
                     resource['description'],
                     resource['content'],
@@ -237,7 +243,7 @@ def detail(document_id: str):
 def preview(document_id: str):
     document, _membership = _get_document(document_id)
     try:
-        return render_stored_document(document)
+        return load_and_render_preview(document)
     except (OSError, ValueError, UnicodeError) as exc:
         _log_storage_read_failure(document, exc)
         abort(404)
@@ -298,25 +304,24 @@ def edit(document_id: str):
             )
             abort(403)
         try:
-            new_storage_id = write_document(form.content.data)
-        except OSError:
+            content = _document_content(form)
+        except ValueError as error:
+            form.document_file.errors.append(str(error))
+            return render_template('documents/form.html', form=form, heading='Edit document', mode='edit', document=document), 400
+        try:
+            update_stored_document(
+                document,
+                new_membership.tenant_id,
+                form.title.data,
+                form.description.data,
+                content,
+            )
+        except (OSError, SQLAlchemyError, ValueError):
+            db.session.rollback()
             flash('The document could not be saved.', 'danger')
             return render_template('documents/form.html', form=form, heading='Edit document', mode='edit', document=document), 400
-        old_storage_id = document.storage_id
-        document.tenant_id = new_membership.tenant_id
-        document.title = form.title.data.strip()
-        document.description = (form.description.data or '').strip()
-        document.storage_id = new_storage_id
-        try:
-            db.session.commit()
-        except SQLAlchemyError:
-            db.session.rollback()
-            delete_document(new_storage_id)
-            flash('The document could not be saved.', 'danger')
-        else:
-            delete_document(old_storage_id)
-            flash('Document updated.', 'success')
-            return redirect(url_for('documents.detail', document_id=document.id))
+        flash('Document updated.', 'success')
+        return redirect(url_for('documents.detail', document_id=document.id))
     return render_template('documents/form.html', form=form, heading='Edit document', mode='edit', document=document), (400 if request.method == 'POST' else 200)
 
 
@@ -334,9 +339,6 @@ def delete(document_id: str):
             reason='insufficient_role',
         )
         abort(403)
-    storage_id = document.storage_id
-    db.session.delete(document)
-    db.session.commit()
-    delete_document(storage_id)
+    delete_stored_document(document)
     flash('Document deleted.', 'success')
     return redirect(url_for('documents.index'))

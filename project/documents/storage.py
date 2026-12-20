@@ -5,7 +5,10 @@ from pathlib import Path
 from uuid import uuid4
 
 from flask import current_app
+from sqlalchemy.exc import SQLAlchemyError
 
+from project.extensions import db
+from project.models import Document
 from project.security.audit import log_security_event
 from project.security.controls import control_enabled
 
@@ -50,6 +53,50 @@ def write_document(content):
     return storage_id
 
 
+def create_stored_document(tenant_id, created_by_id, title, description, content):
+    storage_id = write_document(content)
+    document = Document(
+        tenant_id=tenant_id,
+        created_by_id=created_by_id,
+        title=title.strip(),
+        description=(description or '').strip(),
+        storage_id=storage_id,
+        content_type='text/plain',
+    )
+    try:
+        db.session.add(document)
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        delete_document(storage_id)
+        raise
+    return document
+
+
+def update_stored_document(document, tenant_id, title, description, content):
+    new_storage_id = write_document(content)
+    old_storage_id = document.storage_id
+    document.tenant_id = tenant_id
+    document.title = title.strip()
+    document.description = (description or '').strip()
+    document.storage_id = new_storage_id
+    try:
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        delete_document(new_storage_id)
+        raise
+    delete_document(old_storage_id)
+    return document
+
+
+def delete_stored_document(document):
+    storage_id = document.storage_id
+    db.session.delete(document)
+    db.session.commit()
+    delete_document(storage_id)
+
+
 def _read_path(path):
     descriptor = os.open(path, os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0))
     with os.fdopen(descriptor, 'rb') as document_file:
@@ -64,6 +111,13 @@ def _read_path(path):
 
 def read_document(storage_id):
     return _read_path(_storage_path(storage_id))
+
+
+def load_and_render_preview(document):
+    from .preview import render_document_preview
+
+    content = read_document(document.storage_id).decode('utf-8')
+    return render_document_preview(document, content)
 
 
 def read_requested_path(path_value):

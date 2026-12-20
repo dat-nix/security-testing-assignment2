@@ -10,6 +10,8 @@ docker compose up --build
 
 Open <http://127.0.0.1:5000>. Sign in as `alex@northstar.example` / `NorthstarDemo!2026`. Stop with `Ctrl+C`, then run `docker compose down`.
 
+Document creation and editing accept either entered text or a UTF-8 `.txt` upload.
+
 ## Try the vulnerabilities
 
 | Issue | Open while signed in as Alex | Result |

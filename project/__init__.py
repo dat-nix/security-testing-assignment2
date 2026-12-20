@@ -1,10 +1,7 @@
 import os
 import secrets
 
-from flask import Flask, render_template
-from flask_login import current_user, login_required
-from flask_wtf.csrf import CSRFError
-from sqlalchemy import select
+from flask import Flask
 
 from project.extensions import bcrypt, csrf, db, login_manager, migrate
 from project.security.headers import apply_response_security_headers
@@ -34,18 +31,9 @@ def create_app(config_object=None, config_overrides=None):
     csrf.init_app(app)
     login_manager.init_app(app)
 
-    from project.models import Document, Item, Membership, Tenant
-    from project.users.views import users_blueprint
-    from project.items.views import items_blueprint
-    from project.documents.views import documents_blueprint
-
-    app.register_blueprint(users_blueprint)
-    app.register_blueprint(items_blueprint)
-    app.register_blueprint(documents_blueprint)
-
     app.cli.add_command(_seed_demo_command())
-    register_routes(app, Item, Document, Membership, Tenant)
-    register_error_handlers(app)
+    from project.views import register_portal
+    register_portal(app)
 
     @app.after_request
     def add_security_headers(response):
@@ -75,52 +63,6 @@ def _seed_demo_command():
         click.echo('DocShield demo tenants, users, and documents are ready.')
 
     return seed_demo
-
-
-def register_routes(app, item_model, document_model, membership_model, tenant_model):
-    @app.route("/", methods=["GET", "POST"])
-    @login_required
-    def home():
-        """Render homepage."""
-        all_user_items = db.session.scalars(
-            select(item_model).where(item_model.user_id == current_user.id).order_by(item_model.id)
-        ).all()
-        memberships = db.session.scalars(
-            select(membership_model)
-            .join(tenant_model)
-            .where(membership_model.user_id == current_user.id)
-            .order_by(tenant_model.name)
-        ).all()
-        documents = db.session.scalars(
-            select(document_model)
-            .join(membership_model, membership_model.tenant_id == document_model.tenant_id)
-            .where(membership_model.user_id == current_user.id)
-            .order_by(document_model.updated_at.desc(), document_model.id)
-        ).all()
-        return render_template("home.html", items=all_user_items, documents=documents, memberships=memberships)
-
-
-def register_error_handlers(app):
-    @app.errorhandler(CSRFError)
-    def handle_csrf_error(error):
-        return render_template("400.html", error_message=error.description), 400
-
-    @app.errorhandler(400)
-    def bad_request(error):
-        description = getattr(error, "description", "Bad request.")
-        return render_template("400.html", error_message=description), 400
-
-    @app.errorhandler(404)
-    def page_not_found(error):
-        return render_template("404.html"), 404
-
-    @app.errorhandler(403)
-    def page_forbidden(error):
-        return render_template("403.html"), 403
-
-    @app.errorhandler(410)
-    def page_gone(error):
-        return render_template("410.html"), 410
 
 
 app = create_app()

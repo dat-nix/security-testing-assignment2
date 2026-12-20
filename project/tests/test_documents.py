@@ -1,4 +1,5 @@
 import unittest
+from io import BytesIO
 from pathlib import Path
 
 from sqlalchemy import func, select
@@ -136,6 +137,34 @@ class DocumentTests(BaseTestCase):
         self.assertEqual(deleted.status_code, 200)
         self.assertIsNone(db.session.get(Document, document.id))
         self.assertFalse(new_storage.exists())
+
+    def test_document_edit_accepts_utf8_txt_upload(self):
+        user, tenant, _membership = self.create_member(
+            'owner@upload-edit.example.com', 'TestPass!2026', 'Upload Edit Organization'
+        )
+        self.login(user.email, 'TestPass!2026')
+        self.create_document(tenant.id, title='Upload Edit', content='Initial content')
+        document = db.session.scalar(select(Document).where(Document.title == 'Upload Edit'))
+        old_storage_id = document.storage_id
+
+        response = self.app.post(
+            f'/documents/{document.id}/edit',
+            data={
+                'tenant_id': str(tenant.id),
+                'title': 'Uploaded Edit',
+                'description': 'Updated through a text file.',
+                'content': '',
+                'document_file': (BytesIO('Updated résumé text.'.encode('utf-8')), 'update.txt'),
+            },
+            content_type='multipart/form-data',
+            follow_redirects=True,
+        )
+
+        self.assertEqual(response.status_code, 200)
+        db.session.refresh(document)
+        self.assertNotEqual(document.storage_id, old_storage_id)
+        self.assertEqual(read_document(document.storage_id).decode('utf-8'), 'Updated résumé text.')
+        self.assertNotIn(old_storage_id, {path.stem for path in Path(self._storage_path).glob('*.txt')})
 
     def test_import_uses_only_permitted_local_mock_resource(self):
         user, tenant, _membership = self.create_member(

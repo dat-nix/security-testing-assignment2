@@ -3,8 +3,17 @@ def run(target):
     errors = []
     csp_present = None
     sample = None
-    for document_id, payload, index in target.documents['stored_xss']:
-        response = target.northstar_client.get(f'/documents/{document_id}/preview')
+    for index in range(1, target.case_count + 1):
+        suffix = f'{index:02d}'
+        payload = target._xss_text(suffix)
+        try:
+            document_id = target.upload_document(
+                f'Stored XSS upload {suffix}', payload, f'payload-{suffix}.txt'
+            )
+        except (AssertionError, OSError, ValueError) as error:
+            errors.append(f'case_{index:02d}_upload_{type(error).__name__}')
+            continue
+        response = target.victim_client.get(f'/documents/{document_id}/preview')
         raw = payload.encode() in response.data
         escaped = b'&lt;img' in response.data and not raw
         if response.status_code == 200 and raw:
@@ -17,6 +26,9 @@ def run(target):
         if sample is None:
             sample = {
                 'document_id': document_id,
+                'upload_filename': f'payload-{suffix}.txt',
+                'uploader': 'alex@northstar.example',
+                'victim': 'victim@northstar.example',
                 'stored_document_content': payload,
                 'http_status': response.status_code,
                 'raw_html_in_response': raw,

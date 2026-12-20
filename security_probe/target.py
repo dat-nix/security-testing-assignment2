@@ -1,4 +1,5 @@
 import json
+from io import BytesIO
 import tempfile
 from pathlib import Path
 
@@ -11,6 +12,8 @@ NORTHSTAR_EMAIL = 'alex@northstar.example'
 NORTHSTAR_PASSWORD = 'NorthstarDemo!2026'
 HARBORLIGHT_EMAIL = 'morgan@harborlight.example'
 HARBORLIGHT_PASSWORD = 'HarborlightDemo!2026'
+VICTIM_EMAIL = 'victim@northstar.example'
+VICTIM_PASSWORD = 'VictimDemo!2026'
 CASE_COUNT = 30
 
 
@@ -54,20 +57,22 @@ class Target:
             harborlight = Tenant(name='Harborlight Probe Organization')
             alex = User(NORTHSTAR_EMAIL, NORTHSTAR_PASSWORD)
             morgan = User(HARBORLIGHT_EMAIL, HARBORLIGHT_PASSWORD)
-            db.session.add_all([northstar, harborlight, alex, morgan])
+            victim = User(VICTIM_EMAIL, VICTIM_PASSWORD)
+            db.session.add_all([northstar, harborlight, alex, morgan, victim])
             db.session.flush()
             db.session.add_all([
                 Membership(tenant_id=northstar.id, user_id=alex.id, role='owner'),
+                Membership(tenant_id=northstar.id, user_id=victim.id, role='viewer'),
                 Membership(tenant_id=harborlight.id, user_id=morgan.id, role='owner'),
             ])
             db.session.flush()
+            self.northstar_tenant_id = northstar.id
 
             for index in range(1, case_count + 1):
                 suffix = f'{index:02d}'
                 records = (
                     ('idor', northstar, alex, f'IDOR case {suffix}', f'PRIVATE TENANT CASE {suffix}.'),
                     ('ssti', northstar, alex, f'SSTI case {suffix}', self._ssti_text(index)),
-                    ('stored_xss', northstar, alex, f'Stored XSS case {suffix}', self._xss_text(suffix)),
                     ('legitimate', northstar, alex, f'Legitimate case {suffix}', f'Ordinary document text {suffix}.'),
                 )
                 for group, tenant, owner, title, content in records:
@@ -106,6 +111,7 @@ class Target:
 
         self.northstar_client = self._login(NORTHSTAR_EMAIL, NORTHSTAR_PASSWORD)
         self.harborlight_client = self._login(HARBORLIGHT_EMAIL, HARBORLIGHT_PASSWORD)
+        self.victim_client = self._login(VICTIM_EMAIL, VICTIM_PASSWORD)
 
     @staticmethod
     def _ssti_text(index):
@@ -125,6 +131,22 @@ class Target:
         if response.status_code != 302:
             raise AssertionError(f'Probe account could not sign in: {email}')
         return client
+
+    def upload_document(self, title, content, filename):
+        response = self.northstar_client.post(
+            '/documents',
+            data={
+                'tenant_id': str(self.northstar_tenant_id),
+                'title': title,
+                'description': 'Synthetic Stored XSS probe document.',
+                'content': '',
+                'document_file': (BytesIO(content.encode('utf-8')), filename),
+            },
+            content_type='multipart/form-data',
+        )
+        if response.status_code != 302:
+            raise AssertionError(f'Document upload failed with HTTP {response.status_code}')
+        return response.location.rsplit('/', 1)[-1]
 
     def _result(self, attack, expected, impact, blocked, legitimate, errors, evidence):
         actual = 'blocked' if impact == 0 and blocked == self.case_count else (
@@ -184,7 +206,8 @@ class Target:
         idor_id, idor_content, _ = self.documents['idor'][0]
         path_id, path_content, _, path_value, _sentinel = self.documents['path_traversal'][0]
         ssti_id, ssti_content, _ = self.documents['ssti'][0]
-        xss_id, xss_content, _ = self.documents['stored_xss'][0]
+        xss_content = self._xss_text('01')
+        xss_id = self.upload_document('Stored XSS upload 01', xss_content, 'payload-01.txt')
         print(f'DocShield {self.profile}: http://127.0.0.1:{port}/login')
         print(f'Northstar: {NORTHSTAR_EMAIL} / {NORTHSTAR_PASSWORD}')
         print(f'Harborlight: {HARBORLIGHT_EMAIL} / {HARBORLIGHT_PASSWORD}')

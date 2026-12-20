@@ -5,12 +5,13 @@
 <div class="row g-4">
   <div class="col-lg-8">
     <section class="content-panel p-4 p-lg-5">
-      <form method="post" action="{{ url_for('documents.edit', document_id=document.id) if mode == 'edit' else url_for('documents.create') }}">
+      <form method="post" enctype="multipart/form-data" action="{{ url_for('documents.edit', document_id=document.id) if mode == 'edit' else url_for('documents.create') }}">
         {{ form.csrf_token }}
         <div class="mb-3">{{ form.tenant_id.label(class="form-label") }}{{ render_field(form.tenant_id, class="form-select") }}</div>
         <div class="mb-3">{{ form.title.label(class="form-label") }}{{ render_field(form.title, class="form-control") }}</div>
         <div class="mb-3">{{ form.description.label(class="form-label") }}{{ render_field(form.description, class="form-control") }}</div>
-        <div class="mb-4">{{ form.content.label(class="form-label") }}{{ render_field(form.content, class="form-control", rows="14") }}<div class="form-text">Maximum size: 500,000 characters.</div></div>
+        <div class="mb-3">{{ form.document_file.label(class="form-label") }}{{ render_field(form.document_file, class="form-control", accept=".txt,text/plain") }}<div class="form-text">Upload a UTF-8 .txt file, up to 500,000 bytes.</div></div>
+        <div class="mb-4">{{ form.content.label(class="form-label") }}{{ render_field(form.content, class="form-control", rows="14") }}<div class="form-text">Or enter document text here. Maximum size: 500,000 UTF-8 bytes.</div></div>
         <button class="btn btn-success" type="submit">{{ 'Save changes' if mode == 'edit' else 'Create document' }}</button>
         <a class="btn btn-outline-secondary" href="{{ url_for('documents.index') }}">Cancel</a>
       </form>

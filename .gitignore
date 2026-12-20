@@ -8,4 +8,6 @@ app.db
 *.db
 *.sqlite*
 instance/
-docs/
+docs/report-draft.md
+docs/presentation.md
+docs/student-completion.md
