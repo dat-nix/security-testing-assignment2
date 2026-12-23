@@ -32,6 +32,7 @@ RED = '#C96B70'
 GREEN = '#8DB9A8'
 GRAY = '#E2E5E7'
 TEXT = '#25313A'
+BORDER = '#52616B'
 
 
 def _read_observations(source: Path) -> dict[tuple[str, str], dict]:
@@ -112,8 +113,8 @@ def _dot_source(observations: dict[tuple[str, str], dict]) -> str:
         rows.append('<TR>' + ''.join(cells) + '</TR>')
 
     table = (
-        '<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="3" CELLPADDING="8" '
-        'COLOR="#FFFFFF">' + ''.join(rows) + '</TABLE>'
+        f'<TABLE BORDER="2" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" '
+        f'COLOR="{BORDER}">' + ''.join(rows) + '</TABLE>'
     )
     return f'''digraph Matrix {{
   graph [rankdir=TB, bgcolor="white", pad=0.10, dpi=160, fontname="DejaVu Sans"];

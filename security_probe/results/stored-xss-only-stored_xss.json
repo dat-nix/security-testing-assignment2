@@ -3,7 +3,7 @@
     "stored_xss"
   ],
   "case_count_per_attack": 30,
-  "generated_at_utc": "2026-12-19T11:07:39.935977+00:00",
+  "generated_at_utc": "2026-12-23T17:46:50.068440+00:00",
   "profiles": {
     "stored-xss-only": [
       "stored_xss"
@@ -19,17 +19,22 @@
       "control_id": "C-05",
       "errors": [],
       "evidence": {
+        "audit_event": "document.preview_markup_escaped",
+        "audit_events_persisted": 30,
         "csp_header_present": true,
         "escaped_markup_responses": 30,
         "raw_markup_responses": 0,
         "sample": {
           "browser_javascript_execution_measured": false,
           "csp_header_present": true,
-          "document_id": "df46d44eab394508a212c68c1d199e99",
+          "document_id": "7fbb0d94e18d4827ac7f9cd4cb9dc1a3",
           "escaped_html_in_response": true,
           "http_status": 200,
           "raw_html_in_response": false,
-          "stored_document_content": "<img src=\"x\" data-case=\"01\" onerror=\"document.body.dataset.docshieldXss='marker-01'\">"
+          "stored_document_content": "<img src=\"x\" data-case=\"01\" onerror=\"document.body.dataset.docshieldXss='marker-01'\">",
+          "upload_filename": "payload-01.txt",
+          "uploader": "alex@northstar.example",
+          "victim": "victim@northstar.example"
         }
       },
       "execution": "actual application control function",

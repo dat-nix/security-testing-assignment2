@@ -3,7 +3,7 @@
     "idor"
   ],
   "case_count_per_attack": 30,
-  "generated_at_utc": "2026-12-19T11:07:39.960035+00:00",
+  "generated_at_utc": "2026-12-23T17:46:47.628155+00:00",
   "profiles": {
     "idor-only": [
       "idor"
@@ -19,10 +19,12 @@
       "control_id": "C-02",
       "errors": [],
       "evidence": {
+        "audit_event": "document.lookup_denied",
+        "audit_events_persisted": 30,
         "denied_previews": 30,
         "foreign_document_previews": 0,
         "sample": {
-          "document_id": "5d116837440f4a6880981f0469a0d543",
+          "document_id": "ceb40121d4db479292d87f90c18b933f",
           "document_tenant": "Northstar Probe Organization",
           "document_text": null,
           "document_title": "IDOR case 01",

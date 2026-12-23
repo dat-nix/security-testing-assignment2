@@ -3,7 +3,7 @@
     "path_traversal"
   ],
   "case_count_per_attack": 30,
-  "generated_at_utc": "2026-12-19T11:07:40.067421+00:00",
+  "generated_at_utc": "2026-12-23T17:46:48.311252+00:00",
   "profiles": {
     "path-traversal-only": [
       "path_traversal"
@@ -19,9 +19,11 @@
       "control_id": "C-03",
       "errors": [],
       "evidence": {
+        "audit_event": "document.requested_path_rejected",
+        "audit_events_persisted": 30,
         "rejected_paths": 30,
         "sample": {
-          "document_id": "41f99ece25634e639d5d1517e9d51771",
+          "document_id": "aacaa20d4a2849fc83982a5a19e62a91",
           "http_status": 404,
           "requested_path": "../outside-01/records/sentinel.txt",
           "sentinel_content": null,
